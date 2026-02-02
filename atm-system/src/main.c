@@ -22,26 +22,27 @@ void mainMenu(struct User u)
         createNewAcc(u);
         break;
     case 2:
-        // student TODO : add your **Update account information** function
+        // TODO : add your **Update account information** function
         // here
+        updateAccountInfo(u);
         break;
     case 3:
-        // student TODO : add your **Check the details of existing accounts** function
+        // TODO : add your **Check the details of existing accounts** function
         // here
         break;
     case 4:
         checkAllAccounts(u);
         break;
     case 5:
-        // student TODO : add your **Make transaction** function
+        // TODO : add your **Make transaction** function
         // here
         break;
     case 6:
-        // student TODO : add your **Remove existing account** function
+        // TODO : add your **Remove existing account** function
         // here
         break;
     case 7:
-        // student TODO : add your **Transfer owner** function
+        // TODO : add your **Transfer owner** function
         // here
         break;
     case 8:
@@ -49,6 +50,7 @@ void mainMenu(struct User u)
         break;
     default:
         printf("Invalid operation!\n");
+        exit(1);
     }
 };
 
@@ -89,6 +91,7 @@ void initMenu(struct User *u)
             break;
         default:
             printf("Insert a valid operation!\n");
+            exit(1);
         }
     }
 };

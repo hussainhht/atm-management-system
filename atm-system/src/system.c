@@ -1,6 +1,8 @@
 #include "header.h"
 
 const char *RECORDS = "./data/records.txt";
+#define RECORDS_PATH "./data/records.txt"
+
 
 int getAccountFromFile(FILE *ptr, char name[50], struct Record *r)
 {
@@ -168,3 +170,101 @@ void checkAllAccounts(struct User u)
     fclose(pf);
     success(u);
 }
+
+
+void updateAccountInfo(struct User u)
+{
+    int accountNbr;
+    int choice;
+
+    system("clear");
+    printf("\t\t===== Update Account Information =====\n\n");
+    printf("Enter account number: ");
+    if (scanf("%d", &accountNbr) != 1) {
+        printf("Invalid input.\n");
+        stayOrReturn(0, updateAccountInfo, u);
+        return;
+    }
+
+    FILE *fp = fopen(RECORDS_PATH, "r");
+    if (!fp) {
+        perror("fopen");
+        exit(1);
+    }
+
+    
+    struct Record records[2000];
+    char names[2000][100];   
+    int n = 0;
+
+    struct Record r;
+    char userName[100];
+
+    while (getAccountFromFile(fp, userName, &r)) {
+        if (n >= 2000) break;
+        records[n] = r;
+        strcpy(names[n], userName);
+        n++;
+    }
+    fclose(fp);
+
+    int idx = -1;
+    for (int i = 0; i < n; i++) {
+        if (strcmp(names[i], u.name) == 0 && records[i].accountNbr == accountNbr) {
+            idx = i;
+            break;
+        }
+    }
+
+    if (idx == -1) {
+        stayOrReturn(0, updateAccountInfo, u);
+        return;
+    }
+
+    printf("\nWhat do you want to update?\n");
+    printf("[1] Country\n");
+    printf("[2] Phone number\n");
+    printf("Choice: ");
+    if (scanf("%d", &choice) != 1) {
+        printf("Invalid input.\n");
+        stayOrReturn(0, updateAccountInfo, u);
+        return;
+    }
+
+    if (choice == 1) {
+        printf("\nEnter new country: ");
+        scanf("%99s", records[idx].country);
+    } else if (choice == 2) {
+        printf("\nEnter new phone number: ");
+        scanf("%d", &records[idx].phone);
+    } else {
+        printf("\nInvalid choice.\n");
+        stayOrReturn(0, updateAccountInfo, u);
+        return;
+    }
+
+    fp = fopen(RECORDS_PATH, "w");
+    if (!fp) {
+        perror("fopen");
+        exit(1);
+    }
+
+    for (int i = 0; i < n; i++) {
+        fprintf(fp, "%d %d %s %d %d/%d/%d %s %d %.2lf %s\n",
+                records[i].id,
+                records[i].userId,
+                names[i],
+                records[i].accountNbr,
+                records[i].deposit.month,
+                records[i].deposit.day,
+                records[i].deposit.year,
+                records[i].country,
+                records[i].phone,
+                records[i].amount,
+                records[i].accountType);
+    }
+
+    fclose(fp);
+    success(u);
+}
+
