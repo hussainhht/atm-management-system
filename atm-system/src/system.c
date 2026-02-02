@@ -3,7 +3,6 @@
 const char *RECORDS = "./data/records.txt";
 #define RECORDS_PATH "./data/records.txt"
 
-
 int getAccountFromFile(FILE *ptr, char name[50], struct Record *r)
 {
     return fscanf(ptr, "%d %d %s %d %d/%d/%d %s %d %lf %s",
@@ -39,62 +38,145 @@ void saveAccountToFile(FILE *ptr, struct User u, struct Record r)
 void stayOrReturn(int notGood, void f(struct User u), struct User u)
 {
     int option;
+    int attempts = 0;
+    const int MAX_ATTEMPTS = 3;
+
     if (notGood == 0)
     {
         system("clear");
         printf("\n✖ Record not found!!\n");
-    invalid:
-        printf("\nEnter 0 to try again, 1 to return to main menu and 2 to exit:");
-        scanf("%d", &option);
-        if (option == 0)
-            f(u);
-        else if (option == 1)
-            mainMenu(u);
-        else if (option == 2)
-            exit(0);
-        else
+
+        while (attempts < MAX_ATTEMPTS)
         {
-            printf("Insert a valid operation!\n");
-            goto invalid;
+            printf("\nEnter 0 to try again, 1 to return to main menu and 2 to exit:");
+
+            if (scanf("%d", &option) != 1)
+            {
+                // Clear input buffer
+                int c;
+                while ((c = getchar()) != '\n' && c != EOF)
+                    ;
+                printf("Invalid input! Please enter a number.\n");
+                attempts++;
+                continue;
+            }
+
+            if (option == 0)
+            {
+                f(u);
+                return;
+            }
+            else if (option == 1)
+            {
+                mainMenu(u);
+                return;
+            }
+            else if (option == 2)
+            {
+                exit(0);
+            }
+            else
+            {
+                printf("Invalid operation! Please choose 0, 1, or 2.\n");
+                attempts++;
+            }
+        }
+
+        if (attempts >= MAX_ATTEMPTS)
+        {
+            printf("\nToo many invalid attempts. Returning to main menu...\n");
+            mainMenu(u);
+            return;
         }
     }
     else
     {
-        printf("\nEnter 1 to go to the main menu and 0 to exit:");
-        scanf("%d", &option);
-    }
-    if (option == 1)
-    {
-        system("clear");
-        mainMenu(u);
-    }
-    else
-    {
-        system("clear");
-        exit(1);
+        while (attempts < MAX_ATTEMPTS)
+        {
+            printf("\nEnter 1 to go to the main menu and 0 to exit:");
+
+            if (scanf("%d", &option) != 1)
+            {
+                // Clear input buffer
+                int c;
+                while ((c = getchar()) != '\n' && c != EOF)
+                    ;
+                printf("Invalid input! Please enter 0 or 1.\n");
+                attempts++;
+                continue;
+            }
+
+            if (option == 1)
+            {
+                system("clear");
+                mainMenu(u);
+                return;
+            }
+            else if (option == 0)
+            {
+                system("clear");
+                exit(0);
+            }
+            else
+            {
+                printf("Invalid operation! Please choose 0 or 1.\n");
+                attempts++;
+            }
+        }
+
+        if (attempts >= MAX_ATTEMPTS)
+        {
+            printf("\nToo many invalid attempts. Exiting...\n");
+            exit(1);
+        }
     }
 }
 
 void success(struct User u)
 {
     int option;
+    int attempts = 0;
+    const int MAX_ATTEMPTS = 3;
+
     printf("\n✔ Success!\n\n");
-invalid:
-    printf("Enter 1 to go to the main menu and 0 to exit!\n");
-    scanf("%d", &option);
-    system("clear");
-    if (option == 1)
+
+    while (attempts < MAX_ATTEMPTS)
     {
+        printf("Enter 1 to go to the main menu and 0 to exit!\n");
+
+        if (scanf("%d", &option) != 1)
+        {
+            // Clear input buffer
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF)
+                ;
+            printf("Invalid input! Please enter 0 or 1.\n");
+            attempts++;
+            continue;
+        }
+
+        system("clear");
+
+        if (option == 1)
+        {
+            mainMenu(u);
+            return;
+        }
+        else if (option == 0)
+        {
+            exit(0);
+        }
+        else
+        {
+            printf("Invalid operation! Please choose 0 or 1.\n");
+            attempts++;
+        }
+    }
+
+    if (attempts >= MAX_ATTEMPTS)
+    {
+        printf("\nToo many invalid attempts. Returning to main menu...\n");
         mainMenu(u);
-    }
-    else if (option == 0)
-    {
-        exit(1);
-    }
-    else
-    {
-        printf("Insert a valid operation!\n");
-        goto invalid;
     }
 }
 
@@ -103,6 +185,9 @@ void createNewAcc(struct User u)
     struct Record r;
     struct Record cr;
     char userName[50];
+    int attempts = 0;
+    const int MAX_ATTEMPTS = 3;
+
     FILE *pf = fopen(RECORDS, "a+");
     if (!pf)
     {
@@ -110,36 +195,145 @@ void createNewAcc(struct User u)
         exit(1);
     }
 
-noAccount:
-    system("clear");
-    printf("\t\t\t===== New record =====\n");
-
-    printf("\nEnter today's date(mm/dd/yyyy):");
-    scanf("%d/%d/%d", &r.deposit.month, &r.deposit.day, &r.deposit.year);
-    printf("\nEnter the account number:");
-    scanf("%d", &r.accountNbr);
-
-    while (getAccountFromFile(pf, userName, &cr))
+    while (attempts < MAX_ATTEMPTS)
     {
-        if (strcmp(userName, u.name) == 0 && cr.accountNbr == r.accountNbr)
-        {
-            printf("✖ This Account already exists for this user\n\n");
-            goto noAccount;
-        }
-    }
-    printf("\nEnter the country:");
-    scanf("%s", r.country);
-    printf("\nEnter the phone number:");
-    scanf("%d", &r.phone);
-    printf("\nEnter amount to deposit: $");
-    scanf("%lf", &r.amount);
-    printf("\nChoose the type of account:\n\t-> saving\n\t-> current\n\t-> fixed01(for 1 year)\n\t-> fixed02(for 2 years)\n\t-> fixed03(for 3 years)\n\n\tEnter your choice:");
-    scanf("%s", r.accountType);
+        system("clear");
+        printf("\t\t\t===== New record =====\n");
 
-    saveAccountToFile(pf, u, r);
+        printf("\nEnter today's date(mm/dd/yyyy):");
+        if (scanf("%d/%d/%d", &r.deposit.month, &r.deposit.day, &r.deposit.year) != 3)
+        {
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF)
+                ;
+            printf("✖ Invalid date format!\n");
+            attempts++;
+            continue;
+        }
+
+        // Validate date
+        if (r.deposit.month < 1 || r.deposit.month > 12 ||
+            r.deposit.day < 1 || r.deposit.day > 31 ||
+            r.deposit.year < 1900 || r.deposit.year > 2100)
+        {
+            printf("✖ Invalid date values!\n");
+            attempts++;
+            continue;
+        }
+
+        printf("\nEnter the account number:");
+        if (scanf("%d", &r.accountNbr) != 1)
+        {
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF)
+                ;
+            printf("✖ Invalid account number!\n");
+            attempts++;
+            continue;
+        }
+
+        if (r.accountNbr <= 0)
+        {
+            printf("✖ Account number must be positive!\n");
+            attempts++;
+            continue;
+        }
+
+        // Check for duplicate account
+        rewind(pf);
+        int duplicate = 0;
+        while (getAccountFromFile(pf, userName, &cr))
+        {
+            if (strcmp(userName, u.name) == 0 && cr.accountNbr == r.accountNbr)
+            {
+                printf("✖ This Account already exists for this user\n\n");
+                duplicate = 1;
+                attempts++;
+                printf("Press Enter to try again...");
+                getchar();
+                getchar();
+                break;
+            }
+        }
+
+        if (duplicate)
+            continue;
+
+        printf("\nEnter the country:");
+        if (scanf("%99s", r.country) != 1)
+        {
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF)
+                ;
+            printf("✖ Invalid country!\n");
+            attempts++;
+            continue;
+        }
+
+        printf("\nEnter the phone number:");
+        if (scanf("%d", &r.phone) != 1)
+        {
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF)
+                ;
+            printf("✖ Invalid phone number!\n");
+            attempts++;
+            continue;
+        }
+
+        printf("\nEnter amount to deposit: $");
+        if (scanf("%lf", &r.amount) != 1 || r.amount < 0)
+        {
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF)
+                ;
+            printf("✖ Invalid amount!\n");
+            attempts++;
+            continue;
+        }
+
+        printf("\nChoose the type of account:\n\t-> savings\n\t-> current\n\t-> fixed01(for 1 year)\n\t-> fixed02(for 2 years)\n\t-> fixed03(for 3 years)\n\n\tEnter your choice:");
+        if (scanf("%9s", r.accountType) != 1)
+        {
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF)
+                ;
+            printf("✖ Invalid account type!\n");
+            attempts++;
+            continue;
+        }
+
+        // Validate account type
+        if (strcmp(r.accountType, "savings") != 0 &&
+            strcmp(r.accountType, "current") != 0 &&
+            strcmp(r.accountType, "fixed01") != 0 &&
+            strcmp(r.accountType, "fixed02") != 0 &&
+            strcmp(r.accountType, "fixed03") != 0)
+        {
+            printf("✖ Invalid account type! Choose from: savings, current, fixed01, fixed02, fixed03\n");
+            attempts++;
+            printf("Press Enter to try again...");
+            getchar();
+            getchar();
+            continue;
+        }
+
+        saveAccountToFile(pf, u, r);
+        fclose(pf);
+        success(u);
+        return;
+    }
 
     fclose(pf);
-    success(u);
+
+    if (attempts >= MAX_ATTEMPTS)
+    {
+        printf("\n✖ Too many invalid attempts. Returning to main menu...\n");
+        printf("Press Enter to continue...");
+        getchar();
+        getchar();
+        mainMenu(u);
+    }
 }
 
 void checkAllAccounts(struct User u)
@@ -148,13 +342,22 @@ void checkAllAccounts(struct User u)
     struct Record r;
 
     FILE *pf = fopen(RECORDS, "r");
+    if (!pf)
+    {
+        perror("Error opening records file");
+        stayOrReturn(0, checkAllAccounts, u);
+        return;
+    }
 
     system("clear");
     printf("\t\t====== All accounts from user, %s =====\n\n", u.name);
+
+    int found = 0;
     while (getAccountFromFile(pf, userName, &r))
     {
         if (strcmp(userName, u.name) == 0)
         {
+            found = 1;
             printf("_____________________\n");
             printf("\nAccount number:%d\nDeposit Date:%d/%d/%d \ncountry:%s \nPhone number:%d \nAmount deposited: $%.2f \nType Of Account:%s\n",
                    r.accountNbr,
@@ -167,10 +370,15 @@ void checkAllAccounts(struct User u)
                    r.accountType);
         }
     }
+
+    if (!found)
+    {
+        printf("\n✖ No accounts found for this user.\n");
+    }
+
     fclose(pf);
     success(u);
 }
-
 
 void updateAccountInfo(struct User u)
 {
@@ -180,28 +388,31 @@ void updateAccountInfo(struct User u)
     system("clear");
     printf("\t\t===== Update Account Information =====\n\n");
     printf("Enter account number: ");
-    if (scanf("%d", &accountNbr) != 1) {
+    if (scanf("%d", &accountNbr) != 1)
+    {
         printf("Invalid input.\n");
         stayOrReturn(0, updateAccountInfo, u);
         return;
     }
 
     FILE *fp = fopen(RECORDS_PATH, "r");
-    if (!fp) {
+    if (!fp)
+    {
         perror("fopen");
         exit(1);
     }
 
-    
     struct Record records[2000];
-    char names[2000][100];   
+    char names[2000][100];
     int n = 0;
 
     struct Record r;
     char userName[100];
 
-    while (getAccountFromFile(fp, userName, &r)) {
-        if (n >= 2000) break;
+    while (getAccountFromFile(fp, userName, &r))
+    {
+        if (n >= 2000)
+            break;
         records[n] = r;
         strcpy(names[n], userName);
         n++;
@@ -209,14 +420,17 @@ void updateAccountInfo(struct User u)
     fclose(fp);
 
     int idx = -1;
-    for (int i = 0; i < n; i++) {
-        if (strcmp(names[i], u.name) == 0 && records[i].accountNbr == accountNbr) {
+    for (int i = 0; i < n; i++)
+    {
+        if (strcmp(names[i], u.name) == 0 && records[i].accountNbr == accountNbr)
+        {
             idx = i;
             break;
         }
     }
 
-    if (idx == -1) {
+    if (idx == -1)
+    {
         stayOrReturn(0, updateAccountInfo, u);
         return;
     }
@@ -225,31 +439,39 @@ void updateAccountInfo(struct User u)
     printf("[1] Country\n");
     printf("[2] Phone number\n");
     printf("Choice: ");
-    if (scanf("%d", &choice) != 1) {
+    if (scanf("%d", &choice) != 1)
+    {
         printf("Invalid input.\n");
         stayOrReturn(0, updateAccountInfo, u);
         return;
     }
 
-    if (choice == 1) {
+    if (choice == 1)
+    {
         printf("\nEnter new country: ");
         scanf("%99s", records[idx].country);
-    } else if (choice == 2) {
+    }
+    else if (choice == 2)
+    {
         printf("\nEnter new phone number: ");
         scanf("%d", &records[idx].phone);
-    } else {
+    }
+    else
+    {
         printf("\nInvalid choice.\n");
         stayOrReturn(0, updateAccountInfo, u);
         return;
     }
 
     fp = fopen(RECORDS_PATH, "w");
-    if (!fp) {
+    if (!fp)
+    {
         perror("fopen");
         exit(1);
     }
 
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++)
+    {
         fprintf(fp, "%d %d %s %d %d/%d/%d %s %d %.2lf %s\n",
                 records[i].id,
                 records[i].userId,
@@ -268,15 +490,17 @@ void updateAccountInfo(struct User u)
     success(u);
 }
 
-
-
 static double getRate(const char *type)
 {
-    if (strcmp(type, "savings") == 0) return 0.07;
-    if (strcmp(type, "fixed01") == 0) return 0.04;
-    if (strcmp(type, "fixed02") == 0) return 0.05;
-    if (strcmp(type, "fixed03") == 0) return 0.08;
-    return 0.0; 
+    if (strcmp(type, "savings") == 0)
+        return 0.07;
+    if (strcmp(type, "fixed01") == 0)
+        return 0.04;
+    if (strcmp(type, "fixed02") == 0)
+        return 0.05;
+    if (strcmp(type, "fixed03") == 0)
+        return 0.08;
+    return 0.0;
 }
 
 void checkAccountDetails(struct User u)
@@ -318,7 +542,6 @@ void checkAccountDetails(struct User u)
         return;
     }
 
-    
     system("clear");
     printf("\t\t===== Account Details =====\n\n");
     printf("Account number: %d\n", r.accountNbr);
@@ -347,5 +570,149 @@ void checkAccountDetails(struct User u)
         }
     }
 
+    success(u);
+}
+
+static int isFixedType(const char *t)
+{
+    return (strcmp(t, "fixed01") == 0 ||
+            strcmp(t, "fixed02") == 0 ||
+            strcmp(t, "fixed03") == 0);
+}
+
+void makeTransaction(struct User u)
+{
+    int accNbr;
+    int choice;
+    double amount;
+
+    system("clear");
+    printf("\t\t===== Make Transaction =====\n\n");
+    printf("Enter account number: ");
+    if (scanf("%d", &accNbr) != 1)
+    {
+        stayOrReturn(0, makeTransaction, u);
+        return;
+    }
+
+    FILE *fp = fopen(RECORDS_PATH, "r");
+    if (!fp)
+    {
+        perror("fopen");
+        exit(1);
+    }
+
+    // load all records
+    struct Record records[2000];
+    char names[2000][100];
+    int n = 0;
+
+    struct Record r;
+    char userName[100];
+
+    while (getAccountFromFile(fp, userName, &r))
+    {
+        if (n >= 2000)
+            break;
+        records[n] = r;
+        strcpy(names[n], userName);
+        n++;
+    }
+    fclose(fp);
+
+    // find the record for this user + account
+    int idx = -1;
+    for (int i = 0; i < n; i++)
+    {
+        if (strcmp(names[i], u.name) == 0 && records[i].accountNbr == accNbr)
+        {
+            idx = i;
+            break;
+        }
+    }
+
+    if (idx == -1)
+    {
+        stayOrReturn(0, makeTransaction, u);
+        return;
+    }
+
+    // block fixed accounts
+    if (isFixedType(records[idx].accountType))
+    {
+        system("clear");
+        printf("✖ Transactions are not allowed for %s accounts.\n", records[idx].accountType);
+        stayOrReturn(0, makeTransaction, u);
+        return;
+    }
+
+    printf("\nCurrent balance: $%.2lf\n", records[idx].amount);
+    printf("\nChoose transaction:\n");
+    printf("[1] Deposit\n");
+    printf("[2] Withdraw\n");
+    printf("Choice: ");
+    if (scanf("%d", &choice) != 1)
+    {
+        stayOrReturn(0, makeTransaction, u);
+        return;
+    }
+
+    printf("Enter amount: $");
+    if (scanf("%lf", &amount) != 1 || amount <= 0)
+    {
+        system("clear");
+        printf("✖ Invalid amount.\n");
+        stayOrReturn(0, makeTransaction, u);
+        return;
+    }
+
+    if (choice == 1)
+    {
+        records[idx].amount += amount;
+    }
+    else if (choice == 2)
+    {
+        if (amount > records[idx].amount)
+        {
+            system("clear");
+            printf("✖ Insufficient balance.\n");
+            stayOrReturn(0, makeTransaction, u);
+            return;
+        }
+        records[idx].amount -= amount;
+    }
+    else
+    {
+        system("clear");
+        printf("✖ Invalid choice.\n");
+        stayOrReturn(0, makeTransaction, u);
+        return;
+    }
+
+    // write back all records
+    fp = fopen(RECORDS_PATH, "w");
+    if (!fp)
+    {
+        perror("fopen");
+        exit(1);
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        fprintf(fp, "%d %d %s %d %d/%d/%d %s %d %.2lf %s\n",
+                records[i].id,
+                records[i].userId,
+                names[i],
+                records[i].accountNbr,
+                records[i].deposit.month,
+                records[i].deposit.day,
+                records[i].deposit.year,
+                records[i].country,
+                records[i].phone,
+                records[i].amount,
+                records[i].accountType);
+    }
+
+    fclose(fp);
     success(u);
 }

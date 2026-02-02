@@ -35,6 +35,7 @@ void registerMenu(struct User *u);
 int checkLogin(const char *name, const char *pass);
 void updateAccountInfo(struct User u);
 void checkAccountDetails(struct User u);
+void makeTransaction(struct User u);
 
 
 

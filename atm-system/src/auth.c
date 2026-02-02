@@ -9,10 +9,20 @@ void loginMenu(char a[50], char pass[50])
 
     system("clear");
     printf("\n\n\n\t\t\t\t   Bank Management System\n\t\t\t\t\t User Login:");
-    scanf("%s", a);
+
+    if (scanf("%49s", a) != 1)
+    {
+        fprintf(stderr, "\nError reading username\n");
+        exit(1);
+    }
 
     // disabling echo
-    tcgetattr(fileno(stdin), &oflags); // hide input
+    if (tcgetattr(fileno(stdin), &oflags) != 0)
+    {
+        perror("tcgetattr");
+        exit(1);
+    }
+
     nflags = oflags;
     nflags.c_lflag &= ~ECHO;
     nflags.c_lflag |= ECHONL;
@@ -20,23 +30,41 @@ void loginMenu(char a[50], char pass[50])
     if (tcsetattr(fileno(stdin), TCSANOW, &nflags) != 0)
     {
         perror("tcsetattr");
-        return exit(1);
+        exit(1);
     }
+
     printf("\n\n\n\n\n\t\t\t\tEnter the password to login:");
-    scanf("%s", pass);
+
+    if (scanf("%49s", pass) != 1)
+    {
+        // Restore terminal before exiting
+        tcsetattr(fileno(stdin), TCSANOW, &oflags);
+        fprintf(stderr, "\nError reading password\n");
+        exit(1);
+    }
 
     // restore terminal
     if (tcsetattr(fileno(stdin), TCSANOW, &oflags) != 0)
     {
         perror("tcsetattr");
-        return exit(1);
+        exit(1);
     }
 };
 
 int checkLogin(const char *name, const char *pass)
 {
+    if (!name || !pass)
+    {
+        fprintf(stderr, "Error: NULL parameter passed to checkLogin\n");
+        return 0;
+    }
+
     FILE *fp = fopen("./data/users.txt", "r");
-    if (!fp) return 0;
+    if (!fp)
+    {
+        perror("Error opening users.txt");
+        return 0;
+    }
 
     int id;
     char uname[50], upass[50];
@@ -49,6 +77,7 @@ int checkLogin(const char *name, const char *pass)
             return 1;
         }
     }
+
     fclose(fp);
     return 0;
 }

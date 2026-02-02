@@ -14,7 +14,19 @@ void mainMenu(struct User u)
     printf("\n\t\t[6]- Remove existing account\n");
     printf("\n\t\t[7]- Transfer ownership\n");
     printf("\n\t\t[8]- Exit\n");
-    scanf("%d", &option);
+
+    if (scanf("%d", &option) != 1)
+    {
+        // Clear input buffer on error
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF)
+            ;
+        printf("\nInvalid input! Please enter a number.\n");
+        printf("Press Enter to continue...");
+        getchar();
+        mainMenu(u);
+        return;
+    }
 
     switch (option)
     {
@@ -34,7 +46,7 @@ void mainMenu(struct User u)
         break;
     case 5:
         // TODO : add your **Make transaction** function
-        // here
+        makeTransaction(u);
         break;
     case 6:
         // TODO : add your **Remove existing account** function
@@ -57,41 +69,70 @@ void initMenu(struct User *u)
 {
     int r = 0;
     int option;
+    int attempts = 0;
+    const int MAX_ATTEMPTS = 5;
+
     system("clear");
     printf("\n\n\t\t======= ATM =======\n");
     printf("\n\t\t-->> Feel free to login / register :\n");
     printf("\n\t\t[1]- login\n");
     printf("\n\t\t[2]- register\n");
     printf("\n\t\t[3]- exit\n");
-    while (!r)
+
+    while (!r && attempts < MAX_ATTEMPTS)
     {
-        scanf("%d", &option);
+        if (scanf("%d", &option) != 1)
+        {
+            // Clear input buffer on scanf error
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF)
+                ;
+            printf("\nInvalid input! Please enter a number (1-3): ");
+            attempts++;
+            continue;
+        }
+
+        attempts = 0; // Reset on successful input
+
         switch (option)
         {
         case 1:
             loginMenu(u->name, u->password);
             if (checkLogin(u->name, u->password))
+            {
                 printf("\n\nPassword Match!");
+                r = 1;
+            }
             else
             {
                 printf("\nWrong password!! or User Name\n");
-                exit(1);
+                printf("Press Enter to try again...");
+                getchar();
+                getchar();
+                initMenu(u);
+                return;
             }
-            r = 1;
             break;
         case 2:
-            //  TODO : add your **Registration** function
             registerMenu(u);
             printf("\n\nRegistration Successful!\n");
             r = 1;
             break;
         case 3:
-            exit(1);
+            printf("\nThank you for using ATM. Goodbye!\n");
+            exit(0);
             break;
         default:
-            printf("Insert a valid operation!\n");
-            exit(1);
+            printf("\nInvalid operation! Please choose 1, 2, or 3: ");
+            attempts++;
+            break;
         }
+    }
+
+    if (attempts >= MAX_ATTEMPTS)
+    {
+        printf("\nToo many invalid attempts. Exiting...\n");
+        exit(1);
     }
 };
 

@@ -7,8 +7,18 @@
 
 int usernameExists(const char *name)
 {
+    if (!name)
+    {
+        fprintf(stderr, "Error: NULL name parameter\n");
+        return 0;
+    }
+
     FILE *fp = fopen(USERS_PATH, "r");
-    if (!fp) return 0;
+    if (!fp)
+    {
+        // File might not exist yet, that's okay
+        return 0;
+    }
 
     int id;
     char uname[50], pass[50];
@@ -29,14 +39,21 @@ int usernameExists(const char *name)
 int getNextUserId(void)
 {
     FILE *fp = fopen(USERS_PATH, "r");
-    if (!fp) return 0; 
+    if (!fp)
+    {
+        // File doesn't exist yet, start with ID 0
+        return 0;
+    }
 
     int id, lastId = -1;
     char uname[50], pass[50];
 
     while (fscanf(fp, "%d %49s %49s", &id, uname, pass) == 3)
     {
-        lastId = id;
+        if (id > lastId)
+        {
+            lastId = id;
+        }
     }
 
     fclose(fp);
@@ -58,28 +75,70 @@ void appendUser(int id, const char *name, const char *pass)
 
 void registerMenu(struct User *u)
 {
+    if (!u)
+    {
+        fprintf(stderr, "Error: NULL user parameter\n");
+        exit(1);
+    }
+
     char name[50];
     char pass[50];
+    int attempts = 0;
+    const int MAX_ATTEMPTS = 5;
 
-    while (1)
+    while (attempts < MAX_ATTEMPTS)
     {
         system("clear");
         printf("\n\n\t\t======= ATM =======\n");
         printf("\n\t\t-->> Register new user:\n");
 
         printf("\nEnter username: ");
-        scanf("%49s", name);
+        if (scanf("%49s", name) != 1)
+        {
+            // Clear input buffer
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF)
+                ;
+            printf("\n✖ Invalid input. Try again.\n");
+            printf("Press Enter to continue...");
+            getchar();
+            attempts++;
+            continue;
+        }
 
         if (usernameExists(name))
         {
             printf("\n✖ Username already exists. Try another one.\n");
             printf("Press Enter to continue...");
-            getchar(); getchar();
+            getchar();
+            getchar();
+            attempts++;
             continue;
         }
 
         printf("\nEnter password: ");
-        scanf("%49s", pass);
+        if (scanf("%49s", pass) != 1)
+        {
+            // Clear input buffer
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF)
+                ;
+            printf("\n✖ Invalid input. Try again.\n");
+            printf("Press Enter to continue...");
+            getchar();
+            attempts++;
+            continue;
+        }
+
+        if (strlen(pass) < 4)
+        {
+            printf("\n✖ Password too short. Minimum 4 characters.\n");
+            printf("Press Enter to continue...");
+            getchar();
+            getchar();
+            attempts++;
+            continue;
+        }
 
         int newId = getNextUserId();
 
@@ -91,7 +150,14 @@ void registerMenu(struct User *u)
 
         printf("\n✔ Registered successfully!\n");
         printf("Press Enter to continue...");
-        getchar(); getchar();
+        getchar();
+        getchar();
         break;
+    }
+
+    if (attempts >= MAX_ATTEMPTS)
+    {
+        printf("\n✖ Too many failed attempts. Exiting...\n");
+        exit(1);
     }
 }
