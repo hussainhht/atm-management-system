@@ -268,3 +268,84 @@ void updateAccountInfo(struct User u)
     success(u);
 }
 
+
+
+static double getRate(const char *type)
+{
+    if (strcmp(type, "savings") == 0) return 0.07;
+    if (strcmp(type, "fixed01") == 0) return 0.04;
+    if (strcmp(type, "fixed02") == 0) return 0.05;
+    if (strcmp(type, "fixed03") == 0) return 0.08;
+    return 0.0; 
+}
+
+void checkAccountDetails(struct User u)
+{
+    int accNbr;
+    system("clear");
+    printf("\t\t===== Check Account Details =====\n\n");
+    printf("Enter account number: ");
+    if (scanf("%d", &accNbr) != 1)
+    {
+        stayOrReturn(0, checkAccountDetails, u);
+        return;
+    }
+
+    FILE *fp = fopen(RECORDS_PATH, "r");
+    if (!fp)
+    {
+        perror("fopen");
+        exit(1);
+    }
+
+    struct Record r;
+    char userName[100];
+    int found = 0;
+
+    while (getAccountFromFile(fp, userName, &r))
+    {
+        if (strcmp(userName, u.name) == 0 && r.accountNbr == accNbr)
+        {
+            found = 1;
+            break;
+        }
+    }
+    fclose(fp);
+
+    if (!found)
+    {
+        stayOrReturn(0, checkAccountDetails, u);
+        return;
+    }
+
+    
+    system("clear");
+    printf("\t\t===== Account Details =====\n\n");
+    printf("Account number: %d\n", r.accountNbr);
+    printf("Deposit date: %d/%d/%d\n", r.deposit.month, r.deposit.day, r.deposit.year);
+    printf("Country: %s\n", r.country);
+    printf("Phone number: %d\n", r.phone);
+    printf("Amount deposited: $%.2lf\n", r.amount);
+    printf("Account type: %s\n\n", r.accountType);
+
+    if (strcmp(r.accountType, "current") == 0)
+    {
+        printf("Interest: No interest for current accounts.\n");
+    }
+    else
+    {
+        double rate = getRate(r.accountType);
+        if (rate <= 0.0)
+        {
+            printf("Interest: Unknown account type.\n");
+        }
+        else
+        {
+            double yearlyInterest = r.amount * rate;
+            printf("Interest rate: %.0lf%%\n", rate * 100.0);
+            printf("Estimated yearly interest: $%.2lf\n", yearlyInterest);
+        }
+    }
+
+    success(u);
+}

@@ -34,6 +34,8 @@ void loginMenu(char a[50], char pass[50]);
 void registerMenu(struct User *u);
 int checkLogin(const char *name, const char *pass);
 void updateAccountInfo(struct User u);
+void checkAccountDetails(struct User u);
+
 
 
 // system function

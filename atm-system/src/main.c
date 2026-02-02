@@ -22,13 +22,12 @@ void mainMenu(struct User u)
         createNewAcc(u);
         break;
     case 2:
-        // TODO : add your **Update account information** function
-        // here
+        //* TODO : add your **Update account information** function
         updateAccountInfo(u);
         break;
     case 3:
         // TODO : add your **Check the details of existing accounts** function
-        // here
+        checkAccountDetails(u);
         break;
     case 4:
         checkAllAccounts(u);
