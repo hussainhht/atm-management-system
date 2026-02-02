@@ -3,7 +3,7 @@
 void mainMenu(struct User u)
 {
     int option;
-    system("clear");
+    system("clear"); // Clear the console screen
     printf("\n\n\t\t======= ATM =======\n\n");
     printf("\n\t\t-->> Feel free to choose one of the options below <<--\n");
     printf("\n\t\t[1]- Create a new account\n");
@@ -69,10 +69,8 @@ void initMenu(struct User *u)
         {
         case 1:
             loginMenu(u->name, u->password);
-            if (strcmp(u->password, getPassword(*u)) == 0)
-            {
+            if (checkLogin(u->name, u->password))
                 printf("\n\nPassword Match!");
-            }
             else
             {
                 printf("\nWrong password!! or User Name\n");
@@ -81,8 +79,9 @@ void initMenu(struct User *u)
             r = 1;
             break;
         case 2:
-            // student TODO : add your **Registration** function
-            // here
+            //  TODO : add your **Registration** function
+            registerMenu(u);
+            printf("\n\nRegistration Successful!\n");
             r = 1;
             break;
         case 3:
@@ -97,7 +96,7 @@ void initMenu(struct User *u)
 int main()
 {
     struct User u;
-    
+
     initMenu(&u);
     mainMenu(u);
     return 0;

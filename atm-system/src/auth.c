@@ -12,7 +12,7 @@ void loginMenu(char a[50], char pass[50])
     scanf("%s", a);
 
     // disabling echo
-    tcgetattr(fileno(stdin), &oflags);
+    tcgetattr(fileno(stdin), &oflags); // hide input
     nflags = oflags;
     nflags.c_lflag &= ~ECHO;
     nflags.c_lflag |= ECHONL;
@@ -33,27 +33,22 @@ void loginMenu(char a[50], char pass[50])
     }
 };
 
-const char *getPassword(struct User u)
+int checkLogin(const char *name, const char *pass)
 {
-    FILE *fp;
-    struct User userChecker;
+    FILE *fp = fopen("./data/users.txt", "r");
+    if (!fp) return 0;
 
-    if ((fp = fopen("./data/users.txt", "r")) == NULL)
-    {
-        printf("Error! opening file");
-        exit(1);
-    }
+    int id;
+    char uname[50], upass[50];
 
-    while (fscanf(fp, "%s %s", userChecker.name, userChecker.password) != EOF)
+    while (fscanf(fp, "%d %49s %49s", &id, uname, upass) == 3)
     {
-        if (strcmp(userChecker.name, u.name) == 0)
+        if (strcmp(uname, name) == 0 && strcmp(upass, pass) == 0)
         {
             fclose(fp);
-            char *buff = userChecker.password;
-            return buff;
+            return 1;
         }
     }
-
     fclose(fp);
-    return "no user found";
+    return 0;
 }
