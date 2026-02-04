@@ -38,24 +38,23 @@ void mainMenu(struct User u)
         updateAccountInfo(u);
         break;
     case 3:
-        // TODO : add your **Check the details of existing accounts** function
+        //* TODO : add your **Check the details of existing accounts** function
         checkAccountDetails(u);
         break;
     case 4:
         checkAllAccounts(u);
         break;
     case 5:
-        // TODO : add your **Make transaction** function
+        //* TODO : add your **Make transaction** function
         makeTransaction(u);
         break;
     case 6:
-        // TODO : add your **Remove existing account** function
+        //* TODO : add your **Remove existing account** function
         removeExistingAccount(u);
         break;
     case 7:
-        // TODO : add your **Transfer owner** function
+        //* TODO : add your **Transfer ownership** function
         transferOwnership(u);
-        // here
         break;
     case 8:
         exit(1);
