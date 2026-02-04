@@ -1,11 +1,10 @@
 #include "header.h"
 
 const char *RECORDS = "./data/records.txt";
-#define RECORDS_PATH "./data/records.txt"
 
 int getAccountFromFile(FILE *ptr, char name[50], struct Record *r)
 {
-    return fscanf(ptr, "%d %d %s %d %d/%d/%d %s %d %lf %s",
+    return fscanf(ptr, "%d %d %49s %d %d/%d/%d %99s %d %lf %9s",
                   &r->id,
                   &r->userId,
                   name,
@@ -16,7 +15,7 @@ int getAccountFromFile(FILE *ptr, char name[50], struct Record *r)
                   r->country,
                   &r->phone,
                   &r->amount,
-                  r->accountType) != EOF;
+                  r->accountType) == 11;
 }
 
 void saveAccountToFile(FILE *ptr, struct User u, struct Record r)
@@ -395,7 +394,7 @@ void updateAccountInfo(struct User u)
         return;
     }
 
-    FILE *fp = fopen(RECORDS_PATH, "r");
+    FILE *fp = fopen(RECORDS, "r");
     if (!fp)
     {
         perror("fopen");
@@ -463,7 +462,7 @@ void updateAccountInfo(struct User u)
         return;
     }
 
-    fp = fopen(RECORDS_PATH, "w");
+    fp = fopen(RECORDS, "w");
     if (!fp)
     {
         perror("fopen");
@@ -515,7 +514,7 @@ void checkAccountDetails(struct User u)
         return;
     }
 
-    FILE *fp = fopen(RECORDS_PATH, "r");
+    FILE *fp = fopen(RECORDS, "r");
     if (!fp)
     {
         perror("fopen");
@@ -595,7 +594,7 @@ void makeTransaction(struct User u)
         return;
     }
 
-    FILE *fp = fopen(RECORDS_PATH, "r");
+    FILE *fp = fopen(RECORDS, "r");
     if (!fp)
     {
         perror("fopen");
@@ -690,7 +689,97 @@ void makeTransaction(struct User u)
     }
 
     // write back all records
-    fp = fopen(RECORDS_PATH, "w");
+    fp = fopen(RECORDS, "w");
+    if (!fp)
+    {
+        perror("fopen");
+        exit(1);
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        fprintf(fp, "%d %d %s %d %d/%d/%d %s %d %.2lf %s\n",
+                records[i].id,
+                records[i].userId,
+                names[i],
+                records[i].accountNbr,
+                records[i].deposit.month,
+                records[i].deposit.day,
+                records[i].deposit.year,
+                records[i].country,
+                records[i].phone,
+                records[i].amount,
+                records[i].accountType);
+    }
+
+    fclose(fp);
+    success(u);
+}
+
+void removeExistingAccount(struct User u)
+{
+    int accNbr;
+    system("clear");
+    printf("\t\t===== Remove Existing Account =====\n\n");
+    printf("Enter account number to remove: ");
+    if (scanf("%d", &accNbr) != 1)
+    {
+        stayOrReturn(0, removeExistingAccount, u); 
+        return;
+    }
+
+    FILE *fp = fopen(RECORDS, "r");
+    if (!fp)
+    {
+        perror("fopen");
+        exit(1);
+    }
+
+    // load all records
+    struct Record records[2000];
+    char names[2000][100];
+    int n = 0;
+
+    struct Record r;
+    char userName[100];
+
+    
+    while (getAccountFromFile(fp, userName, &r)) 
+    {
+        if (n >= 2000) 
+            break;
+        records[n] = r; 
+        strcpy(names[n], userName); 
+        n++;
+    }
+    fclose(fp);
+
+    // find and remove the record for this user + account
+    int found = 0;
+    for (int i = 0; i < n; i++)
+    {
+        if (strcmp(names[i], u.name) == 0 && records[i].accountNbr == accNbr)
+        {
+            found = 1;
+            // shift remaining records
+            for (int j = i; j < n - 1; j++)
+            {
+                records[j] = records[j + 1];
+                strcpy(names[j], names[j + 1]);
+            }
+            n--;
+            break;
+        }
+    }
+
+    if (!found)
+    {
+        stayOrReturn(0, removeExistingAccount, u);
+        return;
+    }
+
+    // write back all records
+    fp = fopen(RECORDS, "w");
     if (!fp)
     {
         perror("fopen");

@@ -50,7 +50,7 @@ void mainMenu(struct User u)
         break;
     case 6:
         // TODO : add your **Remove existing account** function
-        // here
+        removeExistingAccount(u);
         break;
     case 7:
         // TODO : add your **Transfer owner** function
