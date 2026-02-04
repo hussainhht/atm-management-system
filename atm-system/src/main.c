@@ -54,6 +54,7 @@ void mainMenu(struct User u)
         break;
     case 7:
         // TODO : add your **Transfer owner** function
+        transferOwnership(u);
         // here
         break;
     case 8:

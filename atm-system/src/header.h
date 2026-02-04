@@ -37,6 +37,9 @@ void updateAccountInfo(struct User u);
 void checkAccountDetails(struct User u);
 void makeTransaction(struct User u);
 void removeExistingAccount(struct User u);
+void transferOwnership(struct User u);
+int getUserIdByName(const char *name);
+
 
 
 

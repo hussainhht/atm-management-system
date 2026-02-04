@@ -1,6 +1,31 @@
 #include "header.h"
 
 const char *RECORDS = "./data/records.txt";
+#define USERS_PATH "./data/users.txt"
+
+
+
+int getUserIdByName(const char *name)
+{
+    FILE *fp = fopen(USERS_PATH, "r");
+    if (!fp) {
+        perror("fopen users");
+        return -1;
+    }
+
+    int id;
+    char uname[50], pass[50];
+
+    while (fscanf(fp, "%d %49s %49s", &id, uname, pass) == 3) {
+        if (strcmp(uname, name) == 0) {
+            fclose(fp);
+            return id;
+        }
+    }
+
+    fclose(fp);
+    return -1;
+}
 
 int getAccountFromFile(FILE *ptr, char name[50], struct Record *r)
 {
@@ -788,6 +813,106 @@ void removeExistingAccount(struct User u)
 
     for (int i = 0; i < n; i++)
     {
+        fprintf(fp, "%d %d %s %d %d/%d/%d %s %d %.2lf %s\n",
+                records[i].id,
+                records[i].userId,
+                names[i],
+                records[i].accountNbr,
+                records[i].deposit.month,
+                records[i].deposit.day,
+                records[i].deposit.year,
+                records[i].country,
+                records[i].phone,
+                records[i].amount,
+                records[i].accountType);
+    }
+
+    fclose(fp);
+    success(u);
+}
+
+
+
+void transferOwnership(struct User u)
+{
+    int accNbr;
+    char newOwner[50];
+
+    system("clear");
+    printf("\t\t===== Transfer Ownership =====\n\n");
+
+    printf("Enter account number to transfer: ");
+    if (scanf("%d", &accNbr) != 1) {
+        stayOrReturn(0, transferOwnership, u);
+        return;
+    }
+
+    printf("Enter new owner's username: ");
+    if (scanf("%49s", newOwner) != 1) {
+        stayOrReturn(0, transferOwnership, u);
+        return;
+    }
+
+    if (strcmp(newOwner, u.name) == 0) {
+        system("clear");
+        printf("✖ The new owner is the same as current owner.\n");
+        stayOrReturn(0, transferOwnership, u);
+        return;
+    }
+
+    int newOwnerId = getUserIdByName(newOwner);
+    if (newOwnerId == -1) {
+        system("clear");
+        printf("✖ New owner user not found.\n");
+        stayOrReturn(0, transferOwnership, u);
+        return;
+    }
+
+    // اقرأ كل records
+    FILE *fp = fopen(RECORDS, "r");
+    if (!fp) {
+        perror("fopen records");
+        exit(1);
+    }
+
+    struct Record records[2000];
+    char names[2000][100];
+    int n = 0;
+
+    struct Record r;
+    char userName[100];
+
+    while (getAccountFromFile(fp, userName, &r)) {
+        if (n >= 2000) break;
+        records[n] = r;
+        strcpy(names[n], userName);
+        n++;
+    }
+    fclose(fp);
+
+    int idx = -1;
+    for (int i = 0; i < n; i++) {
+        if (strcmp(names[i], u.name) == 0 && records[i].accountNbr == accNbr) {
+            idx = i;
+            break;
+        }
+    }
+
+    if (idx == -1) {
+        stayOrReturn(0, transferOwnership, u);
+        return;
+    }
+
+    records[idx].userId = newOwnerId;
+    strcpy(names[idx], newOwner);
+
+    fp = fopen(RECORDS, "w");
+    if (!fp) {
+        perror("fopen records");
+        exit(1);
+    }
+
+    for (int i = 0; i < n; i++) {
         fprintf(fp, "%d %d %s %d %d/%d/%d %s %d %.2lf %s\n",
                 records[i].id,
                 records[i].userId,
