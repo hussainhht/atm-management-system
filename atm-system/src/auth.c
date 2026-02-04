@@ -59,10 +59,16 @@ int checkLogin(const char *name, const char *pass)
         return 0;
     }
 
+    if (strlen(name) == 0 || strlen(pass) == 0)
+    {
+        fprintf(stderr, "Error: Empty username or password\n");
+        return 0;
+    }
+
     FILE *fp = fopen("./data/users.txt", "r");
     if (!fp)
     {
-        perror("Error opening users.txt");
+        perror("Error: Could not open users database");
         return 0;
     }
 

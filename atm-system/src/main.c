@@ -55,13 +55,21 @@ void mainMenu(struct User u)
     case 7:
         //* TODO : add your **Transfer ownership** function
         transferOwnership(u);
+
         break;
     case 8:
-        exit(1);
+        system("clear");
+        printf("\n✔ Thank you for using our ATM system!\n");
+        printf("Goodbye and have a great day!\n\n");
+        exit(0);
         break;
     default:
-        printf("Invalid operation!\n");
-        exit(1);
+        printf("\n✖ Invalid operation! Please choose a number from 1 to 8.\n");
+        printf("Press Enter to continue...");
+        getchar();
+        getchar();
+        mainMenu(u);
+        return;
     }
 };
 
@@ -100,13 +108,21 @@ void initMenu(struct User *u)
             loginMenu(u->name, u->password);
             if (checkLogin(u->name, u->password))
             {
-                printf("\n\nPassword Match!");
+                printf("\n\n✔ Login successful! Welcome, %s!\n", u->name);
+
+                // Get user ID
+                u->id = getUserIdByName(u->name);
+
+                printf("Press Enter to continue...");
+                getchar();
                 r = 1;
             }
             else
             {
-                printf("\nWrong password!! or User Name\n");
-                printf("Press Enter to try again...");
+                system("clear");
+                printf("\n✖ Authentication Failed!\n");
+                printf("Invalid username or password. Please try again.\n\n");
+                printf("Press Enter to continue...");
                 getchar();
                 getchar();
                 initMenu(u);
@@ -115,7 +131,10 @@ void initMenu(struct User *u)
             break;
         case 2:
             registerMenu(u);
-            printf("\n\nRegistration Successful!\n");
+            printf("\n\n✔ Registration Successful! Welcome, %s!\n", u->name);
+            printf("You can now use your account.\n");
+            printf("Press Enter to continue...");
+            getchar();
             r = 1;
             break;
         case 3:
