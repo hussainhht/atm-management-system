@@ -11,7 +11,7 @@ void loginMenu(char a[50], char pass[50])
     printf("\n\n\n");
     printf("\t\t╔════════════════════════════════════════════════╗\n");
     printf("\t\t║                                                ║\n");
-    printf("\t\t║            ATM BANKING SYSTEM                 ║\n");
+    printf("\t\t║            ATM BANKING SYSTEM                  ║\n");
     printf("\t\t║                                                ║\n");
     printf("\t\t╚════════════════════════════════════════════════╝\n");
     printf("\n\n");
