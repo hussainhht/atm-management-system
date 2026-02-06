@@ -4,16 +4,39 @@ void mainMenu(struct User u)
 {
     int option;
     system("clear"); // Clear the console screen
-    printf("\n\n\t\t======= ATM =======\n\n");
-    printf("\n\t\t-->> Feel free to choose one of the options below <<--\n");
-    printf("\n\t\t[1]- Create a new account\n");
-    printf("\n\t\t[2]- Update account information\n");
-    printf("\n\t\t[3]- Check accounts\n");
-    printf("\n\t\t[4]- Check list of owned account\n");
-    printf("\n\t\t[5]- Make Transaction\n");
-    printf("\n\t\t[6]- Remove existing account\n");
-    printf("\n\t\t[7]- Transfer ownership\n");
-    printf("\n\t\t[8]- Exit\n");
+    printf("\n\n");
+    printf("\t\t╔════════════════════════════════════════════════╗\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t║          WELCOME TO ATM SERVICES              ║\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t╚════════════════════════════════════════════════╝\n");
+    printf("\n");
+    printf("\t\t┌────────────────────────────────────────────────┐\n");
+    printf("\t\t│  Hello, %-38s│\n", u.name);
+    printf("\t\t└────────────────────────────────────────────────┘\n");
+    printf("\n");
+    printf("\t\t┌────────────────────────────────────────────────┐\n");
+    printf("\t\t│         PLEASE SELECT A SERVICE:               │\n");
+    printf("\t\t├────────────────────────────────────────────────┤\n");
+    printf("\t\t│                                                │\n");
+    printf("\t\t│  [1]  Create New Account                       │\n");
+    printf("\t\t│                                                │\n");
+    printf("\t\t│  [2]  Update Account Information               │\n");
+    printf("\t\t│                                                │\n");
+    printf("\t\t│  [3]  Check Account Details                    │\n");
+    printf("\t\t│                                                │\n");
+    printf("\t\t│  [4]  View All Accounts                        │\n");
+    printf("\t\t│                                                │\n");
+    printf("\t\t│  [5]  Make Transaction                         │\n");
+    printf("\t\t│                                                │\n");
+    printf("\t\t│  [6]  Remove Account                           │\n");
+    printf("\t\t│                                                │\n");
+    printf("\t\t│  [7]  Transfer Ownership                       │\n");
+    printf("\t\t│                                                │\n");
+    printf("\t\t│  [8]  Exit ATM                                 │\n");
+    printf("\t\t│                                                │\n");
+    printf("\t\t└────────────────────────────────────────────────┘\n");
+    printf("\n\t\t  Enter your choice: ");
 
     if (scanf("%d", &option) != 1)
     {
@@ -21,8 +44,11 @@ void mainMenu(struct User u)
         int c;
         while ((c = getchar()) != '\n' && c != EOF)
             ;
-        printf("\nInvalid input! Please enter a number.\n");
-        printf("Press Enter to continue...");
+        printf("\n\n\t\t  ╔══════════════════════════════════════╗\n");
+        printf("\t\t  ║   ✖ INVALID INPUT                   ║\n");
+        printf("\t\t  ║   Please enter a number (1-8)       ║\n");
+        printf("\t\t  ╚══════════════════════════════════════╝\n");
+        printf("\n\t\t  Press Enter to continue...");
         getchar();
         mainMenu(u);
         return;
@@ -59,13 +85,22 @@ void mainMenu(struct User u)
         break;
     case 8:
         system("clear");
-        printf("\n✔ Thank you for using our ATM system!\n");
-        printf("Goodbye and have a great day!\n\n");
+        printf("\n\n");
+        printf("\t\t╔════════════════════════════════════════════════╗\n");
+        printf("\t\t║                                                ║\n");
+        printf("\t\t║     Thank you for using our ATM services!      ║\n");
+        printf("\t\t║                                                ║\n");
+        printf("\t\t║          Have a wonderful day!                 ║\n");
+        printf("\t\t║                                                ║\n");
+        printf("\t\t╚════════════════════════════════════════════════╝\n\n");
         exit(0);
         break;
     default:
-        printf("\n✖ Invalid operation! Please choose a number from 1 to 8.\n");
-        printf("Press Enter to continue...");
+        printf("\n\n\t\t  ╔══════════════════════════════════════╗\n");
+        printf("\t\t  ║   ✖ INVALID OPTION                  ║\n");
+        printf("\t\t  ║   Please select option 1-8          ║\n");
+        printf("\t\t  ╚══════════════════════════════════════╝\n");
+        printf("\n\t\t  Press Enter to continue...");
         getchar();
         getchar();
         mainMenu(u);
@@ -81,11 +116,27 @@ void initMenu(struct User *u)
     const int MAX_ATTEMPTS = 5;
 
     system("clear");
-    printf("\n\n\t\t======= ATM =======\n");
-    printf("\n\t\t-->> Feel free to login / register :\n");
-    printf("\n\t\t[1]- login\n");
-    printf("\n\t\t[2]- register\n");
-    printf("\n\t\t[3]- exit\n");
+    printf("\n\n\n");
+    printf("\t\t╔════════════════════════════════════════════════╗\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t║              ATM BANKING SYSTEM                ║\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t║            Welcome to Our Services             ║\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t╚════════════════════════════════════════════════╝\n");
+    printf("\n\n");
+    printf("\t\t┌────────────────────────────────────────────────┐\n");
+    printf("\t\t│          AUTHENTICATION REQUIRED               │\n");
+    printf("\t\t├────────────────────────────────────────────────┤\n");
+    printf("\t\t│                                                │\n");
+    printf("\t\t│  [1]  Login to Existing Account                │\n");
+    printf("\t\t│                                                │\n");
+    printf("\t\t│  [2]  Register New Account                     │\n");
+    printf("\t\t│                                                │\n");
+    printf("\t\t│  [3]  Exit                                     │\n");
+    printf("\t\t│                                                │\n");
+    printf("\t\t└────────────────────────────────────────────────┘\n");
+    printf("\n\t\t  Enter your choice: ");
 
     while (!r && attempts < MAX_ATTEMPTS)
     {
@@ -108,21 +159,29 @@ void initMenu(struct User *u)
             loginMenu(u->name, u->password);
             if (checkLogin(u->name, u->password))
             {
-                printf("\n\n✔ Login successful! Welcome, %s!\n", u->name);
+                printf("\n\n");
+                printf("\t\t  ╔══════════════════════════════════════╗\n");
+                printf("\t\t  ║   ✔ LOGIN SUCCESSFUL                ║\n");
+                printf("\t\t  ║   Welcome, %-25s║\n", u->name);
+                printf("\t\t  ╚══════════════════════════════════════╝\n");
 
                 // Get user ID
                 u->id = getUserIdByName(u->name);
 
-                printf("Press Enter to continue...");
+                printf("\n\t\t  Press Enter to continue...");
                 getchar();
                 r = 1;
             }
             else
             {
                 system("clear");
-                printf("\n✖ Authentication Failed!\n");
-                printf("Invalid username or password. Please try again.\n\n");
-                printf("Press Enter to continue...");
+                printf("\n\n");
+                printf("\t\t  ╔══════════════════════════════════════╗\n");
+                printf("\t\t  ║   ✖ AUTHENTICATION FAILED           ║\n");
+                printf("\t\t  ║   Invalid username or password      ║\n");
+                printf("\t\t  ║   Please try again                  ║\n");
+                printf("\t\t  ╚══════════════════════════════════════╝\n");
+                printf("\n\t\t  Press Enter to continue...");
                 getchar();
                 getchar();
                 initMenu(u);
@@ -131,14 +190,22 @@ void initMenu(struct User *u)
             break;
         case 2:
             registerMenu(u);
-            printf("\n\n✔ Registration Successful! Welcome, %s!\n", u->name);
-            printf("You can now use your account.\n");
-            printf("Press Enter to continue...");
+            printf("\n\n");
+            printf("\t\t  ╔══════════════════════════════════════╗\n");
+            printf("\t\t  ║   ✔ REGISTRATION SUCCESSFUL         ║\n");
+            printf("\t\t  ║   Welcome, %-25s║\n", u->name);
+            printf("\t\t  ║   You can now use your account      ║\n");
+            printf("\t\t  ╚══════════════════════════════════════╝\n");
+            printf("\n\t\t  Press Enter to continue...");
             getchar();
             r = 1;
             break;
         case 3:
-            printf("\nThank you for using ATM. Goodbye!\n");
+            printf("\n\n");
+            printf("\t\t  ╔══════════════════════════════════════╗\n");
+            printf("\t\t  ║   Thank you for visiting our ATM    ║\n");
+            printf("\t\t  ║   Have a great day!                 ║\n");
+            printf("\t\t  ╚══════════════════════════════════════╝\n\n");
             exit(0);
             break;
         default:

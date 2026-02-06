@@ -8,7 +8,22 @@ void loginMenu(char a[50], char pass[50])
     struct termios oflags, nflags;
 
     system("clear");
-    printf("\n\n\n\t\t\t\t   Bank Management System\n\t\t\t\t\t User Login:");
+    printf("\n\n\n");
+    printf("\t\t╔════════════════════════════════════════════════╗\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t║            ATM BANKING SYSTEM                 ║\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t╚════════════════════════════════════════════════╝\n");
+    printf("\n\n");
+    printf("\t\t┌────────────────────────────────────────────────┐\n");
+    printf("\t\t│             USER AUTHENTICATION                │\n");
+    printf("\t\t├────────────────────────────────────────────────┤\n");
+    printf("\t\t│                                                │\n");
+    printf("\t\t│  Please enter your credentials                 │\n");
+    printf("\t\t│                                                │\n");
+    printf("\t\t└────────────────────────────────────────────────┘\n");
+    printf("\n\n");
+    printf("\t\t  Username: ");
 
     if (scanf("%49s", a) != 1)
     {
@@ -33,7 +48,7 @@ void loginMenu(char a[50], char pass[50])
         exit(1);
     }
 
-    printf("\n\n\n\n\n\t\t\t\tEnter the password to login:");
+    printf("\n\t\t  Password: ");
 
     if (scanf("%49s", pass) != 1)
     {
@@ -49,6 +64,10 @@ void loginMenu(char a[50], char pass[50])
         perror("tcsetattr");
         exit(1);
     }
+
+    printf("\n\t\t  ┌────────────────────────────────────────┐\n");
+    printf("\t\t  │  Processing... Please wait             │\n");
+    printf("\t\t  └────────────────────────────────────────┘\n");
 };
 
 int checkLogin(const char *name, const char *pass)

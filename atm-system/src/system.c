@@ -69,8 +69,13 @@ void stayOrReturn(int notGood, void f(struct User u), struct User u)
     if (notGood == 0)
     {
         system("clear");
-        printf("\n✖ Error: Account does not exist for this user!\n");
-        printf("Please verify the account number and try again.\n");
+        printf("\n\n");
+        printf("\t\t  ╔════════════════════════════════════════╗\n");
+        printf("\t\t  ║   ✖ ERROR                             ║\n");
+        printf("\t\t  ║   Account does not exist              ║\n");
+        printf("\t\t  ║   Please verify and try again         ║\n");
+        printf("\t\t  ╚════════════════════════════════════════╝\n");
+        printf("\n");
 
         while (attempts < MAX_ATTEMPTS)
         {
@@ -164,7 +169,12 @@ void success(struct User u)
     int attempts = 0;
     const int MAX_ATTEMPTS = 3;
 
-    printf("\n✔ Success!\n\n");
+    printf("\n\n");
+    printf("\t\t  ╔════════════════════════════════════════╗\n");
+    printf("\t\t  ║   ✔ TRANSACTION SUCCESSFUL            ║\n");
+    printf("\t\t  ║   Your request has been completed     ║\n");
+    printf("\t\t  ╚════════════════════════════════════════╝\n");
+    printf("\n");
 
     while (attempts < MAX_ATTEMPTS)
     {
@@ -224,16 +234,29 @@ void createNewAcc(struct User u)
     while (attempts < MAX_ATTEMPTS)
     {
         system("clear");
-        printf("\t\t\t===== New record =====\n");
+        printf("\n\n");
+        printf("\t\t╔════════════════════════════════════════════════╗\n");
+        printf("\t\t║                                                ║\n");
+        printf("\t\t║          CREATE NEW ACCOUNT                   ║\n");
+        printf("\t\t║                                                ║\n");
+        printf("\t\t╚════════════════════════════════════════════════╝\n");
+        printf("\n");
+        printf("\t\t┌────────────────────────────────────────────────┐\n");
+        printf("\t\t│  Please fill in the account details:           │\n");
+        printf("\t\t└────────────────────────────────────────────────┘\n");
+        printf("\n");
 
-        printf("\nEnter today's date(mm/dd/yyyy):");
+        printf("\t\tToday's Date (mm/dd/yyyy): ");
         if (scanf("%d/%d/%d", &r.deposit.month, &r.deposit.day, &r.deposit.year) != 3)
         {
             int c;
             while ((c = getchar()) != '\n' && c != EOF)
                 ;
-            printf("✖ Invalid date format! Please use mm/dd/yyyy format.\n");
-            printf("Press Enter to try again...");
+            printf("\n\t\t  ╔══════════════════════════════════════╗\n");
+            printf("\t\t  ║   ✖ INVALID DATE FORMAT             ║\n");
+            printf("\t\t  ║   Please use mm/dd/yyyy format      ║\n");
+            printf("\t\t  ╚══════════════════════════════════════╝\n");
+            printf("\n\t\t  Press Enter to try again...");
             getchar();
             attempts++;
             continue;
@@ -244,22 +267,28 @@ void createNewAcc(struct User u)
             r.deposit.day < 1 || r.deposit.day > 31 ||
             r.deposit.year < 1900 || r.deposit.year > 2100)
         {
-            printf("✖ Invalid date values! Please enter a valid date.\n");
-            printf("Press Enter to try again...");
+            printf("\n\t\t  ╔══════════════════════════════════════╗\n");
+            printf("\t\t  ║   ✖ INVALID DATE                    ║\n");
+            printf("\t\t  ║   Please enter a valid date         ║\n");
+            printf("\t\t  ╚══════════════════════════════════════╝\n");
+            printf("\n\t\t  Press Enter to try again...");
             getchar();
             getchar();
             attempts++;
             continue;
         }
 
-        printf("\nEnter the account number:");
+        printf("\n\t\tAccount Number: ");
         if (scanf("%d", &r.accountNbr) != 1)
         {
             int c;
             while ((c = getchar()) != '\n' && c != EOF)
                 ;
-            printf("✖ Invalid account number! Please enter a valid number.\n");
-            printf("Press Enter to try again...");
+            printf("\n\t\t  ╔══════════════════════════════════════╗\n");
+            printf("\t\t  ║   ✖ INVALID ACCOUNT NUMBER          ║\n");
+            printf("\t\t  ║   Please enter a valid number       ║\n");
+            printf("\t\t  ╚══════════════════════════════════════╝\n");
+            printf("\n\t\t  Press Enter to try again...");
             getchar();
             attempts++;
             continue;
@@ -267,8 +296,11 @@ void createNewAcc(struct User u)
 
         if (r.accountNbr <= 0)
         {
-            printf("✖ Account number must be a positive number!\n");
-            printf("Press Enter to try again...");
+            printf("\n\t\t  ╔══════════════════════════════════════╗\n");
+            printf("\t\t  ║   ✖ INVALID ACCOUNT NUMBER          ║\n");
+            printf("\t\t  ║   Must be a positive number         ║\n");
+            printf("\t\t  ╚══════════════════════════════════════╝\n");
+            printf("\n\t\t  Press Enter to try again...");
             getchar();
             getchar();
             attempts++;
@@ -282,10 +314,13 @@ void createNewAcc(struct User u)
         {
             if (strcmp(userName, u.name) == 0 && cr.accountNbr == r.accountNbr)
             {
-                printf("✖ This Account already exists for this user\n\n");
+                printf("\n\t\t  ╔══════════════════════════════════════╗\n");
+                printf("\t\t  ║   ✖ ACCOUNT ALREADY EXISTS          ║\n");
+                printf("\t\t  ║   Please use a different number    ║\n");
+                printf("\t\t  ╚══════════════════════════════════════╝\n");
                 duplicate = 1;
                 attempts++;
-                printf("Press Enter to try again...");
+                printf("\n\t\t  Press Enter to try again...");
                 getchar();
                 getchar();
                 break;
@@ -295,14 +330,14 @@ void createNewAcc(struct User u)
         if (duplicate)
             continue;
 
-        printf("\nEnter the country:");
+        printf("\n\t\tCountry: ");
         if (scanf("%99s", r.country) != 1)
         {
             int c;
             while ((c = getchar()) != '\n' && c != EOF)
                 ;
-            printf("✖ Invalid country name!\n");
-            printf("Press Enter to try again...");
+            printf("\n\t\t  ✖ Invalid country name!\n");
+            printf("\t\t  Press Enter to try again...");
             getchar();
             attempts++;
             continue;
@@ -321,22 +356,22 @@ void createNewAcc(struct User u)
         }
         if (!isValidCountry)
         {
-            printf("✖ Invalid country name! Country name must contain letters.\n");
-            printf("Press Enter to try again...");
+            printf("\n\t\t  ✖ Country must contain letters!\n");
+            printf("\t\t  Press Enter to try again...");
             getchar();
             getchar();
             attempts++;
             continue;
         }
 
-        printf("\nEnter the phone number:");
+        printf("\n\t\tPhone Number: ");
         if (scanf("%d", &r.phone) != 1)
         {
             int c;
             while ((c = getchar()) != '\n' && c != EOF)
                 ;
-            printf("✖ Invalid phone number! Please enter digits only.\n");
-            printf("Press Enter to try again...");
+            printf("\n\t\t  ✖ Invalid phone number!\n");
+            printf("\t\t  Press Enter to try again...");
             getchar();
             attempts++;
             continue;
@@ -344,22 +379,22 @@ void createNewAcc(struct User u)
 
         if (r.phone <= 0)
         {
-            printf("✖ Phone number must be positive!\n");
-            printf("Press Enter to try again...");
+            printf("\n\t\t  ✖ Phone number must be positive!\n");
+            printf("\t\t  Press Enter to try again...");
             getchar();
             getchar();
             attempts++;
             continue;
         }
 
-        printf("\nEnter amount to deposit: $");
+        printf("\n\t\tDeposit Amount: $");
         if (scanf("%lf", &r.amount) != 1)
         {
             int c;
             while ((c = getchar()) != '\n' && c != EOF)
                 ;
-            printf("✖ Invalid amount! Please enter a valid number.\n");
-            printf("Press Enter to try again...");
+            printf("\n\t\t  ✖ Invalid amount!\n");
+            printf("\t\t  Press Enter to try again...");
             getchar();
             attempts++;
             continue;
@@ -367,8 +402,8 @@ void createNewAcc(struct User u)
 
         if (r.amount < 0)
         {
-            printf("✖ Amount cannot be negative!\n");
-            printf("Press Enter to try again...");
+            printf("\n\t\t  ✖ Amount cannot be negative!\n");
+            printf("\t\t  Press Enter to try again...");
             getchar();
             getchar();
             attempts++;
@@ -377,17 +412,26 @@ void createNewAcc(struct User u)
 
         if (r.amount == 0)
         {
-            printf("⚠ Warning: Depositing $0.00. Are you sure?\n");
+            printf("\n\t\t  ⚠ Warning: Depositing $0.00\n");
         }
 
-        printf("\nChoose the type of account:\n\t-> savings\n\t-> current\n\t-> fixed01(for 1 year)\n\t-> fixed02(for 2 years)\n\t-> fixed03(for 3 years)\n\n\tEnter your choice:");
+        printf("\n\n\t\t┌────────────────────────────────────────────────┐\n");
+        printf("\t\t│  SELECT ACCOUNT TYPE:                          │\n");
+        printf("\t\t├────────────────────────────────────────────────┤\n");
+        printf("\t\t│  → savings                                   │\n");
+        printf("\t\t│  → current                                   │\n");
+        printf("\t\t│  → fixed01  (1 year)                         │\n");
+        printf("\t\t│  → fixed02  (2 years)                        │\n");
+        printf("\t\t│  → fixed03  (3 years)                        │\n");
+        printf("\t\t└────────────────────────────────────────────────┘\n");
+        printf("\n\t\tEnter your choice: ");
         if (scanf("%9s", r.accountType) != 1)
         {
             int c;
             while ((c = getchar()) != '\n' && c != EOF)
                 ;
-            printf("✖ Invalid input!\n");
-            printf("Press Enter to try again...");
+            printf("\n\t\t  ✖ Invalid input!\n");
+            printf("\t\t  Press Enter to try again...");
             getchar();
             attempts++;
             continue;
@@ -400,9 +444,11 @@ void createNewAcc(struct User u)
             strcmp(r.accountType, "fixed02") != 0 &&
             strcmp(r.accountType, "fixed03") != 0)
         {
-            printf("\n✖ Invalid account type!\n");
-            printf("Please choose one of: savings, current, fixed01, fixed02, fixed03\n");
-            printf("Press Enter to try again...");
+            printf("\n\t\t  ╔══════════════════════════════════════╗\n");
+            printf("\t\t  ║   ✖ INVALID ACCOUNT TYPE            ║\n");
+            printf("\t\t  ║   Please choose from the list       ║\n");
+            printf("\t\t  ╚══════════════════════════════════════╝\n");
+            printf("\n\t\t  Press Enter to try again...");
             getchar();
             getchar();
             attempts++;
