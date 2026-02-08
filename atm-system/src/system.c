@@ -259,8 +259,8 @@ void success(struct User u)
 
     printf("\n\n");
     printf("\t\t  ╔════════════════════════════════════════╗\n");
-    printf("\t\t  ║   ✔ TRANSACTION SUCCESSFUL            ║\n");
-    printf("\t\t  ║   Your request has been completed     ║\n");
+    printf("\t\t  ║   ✔ TRANSACTION SUCCESSFUL             ║\n");
+    printf("\t\t  ║   Your request has been completed      ║\n");
     printf("\t\t  ╚════════════════════════════════════════╝\n");
     printf("\n");
 
@@ -324,7 +324,7 @@ void createNewAcc(struct User u)
     printf("\n\n");
     printf("\t\t╔════════════════════════════════════════════════╗\n");
     printf("\t\t║                                                ║\n");
-    printf("\t\t║          CREATE NEW ACCOUNT                   ║\n");
+    printf("\t\t║          CREATE NEW ACCOUNT                    ║\n");
     printf("\t\t║                                                ║\n");
     printf("\t\t╚════════════════════════════════════════════════╝\n");
     printf("\n");
@@ -441,8 +441,8 @@ void createNewAcc(struct User u)
             if (strcmp(userName, u.name) == 0 && cr.accountNbr == r.accountNbr)
             {
                 printf("\n\t\t  ╔══════════════════════════════════════╗\n");
-                printf("\t\t  ║   ✖ ACCOUNT ALREADY EXISTS          ║\n");
-                printf("\t\t  ║   Please use a different number    ║\n");
+                printf("\t\t  ║   ✖ ACCOUNT ALREADY EXISTS           ║\n");
+                printf("\t\t  ║   Please use a different number      ║\n");
                 printf("\t\t  ╚══════════════════════════════════════╝\n");
                 duplicate = 1;
                 attempts++;
@@ -709,8 +709,8 @@ void createNewAcc(struct User u)
             break;
         default:
             printf("\n\t\t  ╔══════════════════════════════════════╗\n");
-            printf("\t\t  ║   ✖ INVALID CHOICE                  ║\n");
-            printf("\t\t  ║   Please choose 1-5                 ║\n");
+            printf("\t\t  ║   ✖ INVALID CHOICE                   ║\n");
+            printf("\t\t  ║   Please choose 1-5                  ║\n");
             printf("\t\t  ╚══════════════════════════════════════╝\n");
             printf("\n\t\t  Press Enter to try again...");
             getchar();
