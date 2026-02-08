@@ -1471,6 +1471,19 @@ void transferOwnership(struct User u)
     }
     fclose(fp);
 
+    // Check if new owner already has this account number
+    for (int i = 0; i < n; i++)
+    {
+        if (strcmp(names[i], newOwner) == 0 && records[i].accountNbr == accNbr)
+        {
+            system("clear");
+            printf("✖ Error: User '%s' already has an account with number %d!\n", newOwner, accNbr);
+            printf("Cannot transfer ownership. Account number must be unique for each user.\n");
+            stayOrReturn(0, transferOwnership, u);
+            return;
+        }
+    }
+
     int idx = -1;
     for (int i = 0; i < n; i++)
     {
