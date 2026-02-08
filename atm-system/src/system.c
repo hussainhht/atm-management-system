@@ -222,7 +222,7 @@ void createNewAcc(struct User u)
     struct Record cr;
     char userName[50];
     int attempts = 0;
-    const int MAX_ATTEMPTS = 3;
+    const int MAX_ATTEMPTS = 10;
 
     FILE *pf = fopen(RECORDS, "a+");
     if (!pf)
@@ -231,21 +231,23 @@ void createNewAcc(struct User u)
         exit(1);
     }
 
+    system("clear");
+    printf("\n\n");
+    printf("\t\t╔════════════════════════════════════════════════╗\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t║          CREATE NEW ACCOUNT                   ║\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t╚════════════════════════════════════════════════╝\n");
+    printf("\n");
+    printf("\t\t┌────────────────────────────────────────────────┐\n");
+    printf("\t\t│  Please fill in the account details:           │\n");
+    printf("\t\t└────────────────────────────────────────────────┘\n");
+    printf("\n");
+
+    // Date input loop
+    attempts = 0;
     while (attempts < MAX_ATTEMPTS)
     {
-        system("clear");
-        printf("\n\n");
-        printf("\t\t╔════════════════════════════════════════════════╗\n");
-        printf("\t\t║                                                ║\n");
-        printf("\t\t║          CREATE NEW ACCOUNT                   ║\n");
-        printf("\t\t║                                                ║\n");
-        printf("\t\t╚════════════════════════════════════════════════╝\n");
-        printf("\n");
-        printf("\t\t┌────────────────────────────────────────────────┐\n");
-        printf("\t\t│  Please fill in the account details:           │\n");
-        printf("\t\t└────────────────────────────────────────────────┘\n");
-        printf("\n");
-
         printf("\t\tToday's Date (mm/dd/yyyy): ");
         if (scanf("%d/%d/%d", &r.deposit.month, &r.deposit.day, &r.deposit.year) != 3)
         {
@@ -277,7 +279,24 @@ void createNewAcc(struct User u)
             attempts++;
             continue;
         }
+        break;
+    }
 
+    if (attempts >= MAX_ATTEMPTS)
+    {
+        fclose(pf);
+        printf("\n✖ Too many invalid attempts. Returning to main menu...\n");
+        printf("Press Enter to continue...");
+        getchar();
+        getchar();
+        mainMenu(u);
+        return;
+    }
+
+    // Account Number input loop
+    attempts = 0;
+    while (attempts < MAX_ATTEMPTS)
+    {
         printf("\n\t\tAccount Number: ");
         if (scanf("%d", &r.accountNbr) != 1)
         {
@@ -330,6 +349,32 @@ void createNewAcc(struct User u)
         if (duplicate)
             continue;
 
+        break;
+    }
+
+    if (attempts >= MAX_ATTEMPTS)
+    {
+        fclose(pf);
+        printf("\n✖ Too many invalid attempts. Returning to main menu...\n");
+        printf("Press Enter to continue...");
+        getchar();
+        getchar();
+        mainMenu(u);
+        return;
+    }
+
+    // Country input loop
+    attempts = 0;
+    while (attempts < MAX_ATTEMPTS)
+    {
+        printf("\n\t\t┌────────────────────────────────────────────────┐\n");
+        printf("\t\t│  SUGGESTED COUNTRIES:                          │\n");
+        printf("\t\t├────────────────────────────────────────────────┤\n");
+        printf("\t\t│  → USA          → UK           → Bahrain       │\n");
+        printf("\t\t│  → Canada       → Germany      → UAE           │\n");
+        printf("\t\t│  → India        → France       → Saudi Arabia  │\n");
+        printf("\t\t│  → Australia    → Japan        → Qatar         │\n");
+        printf("\t\t└────────────────────────────────────────────────┘\n");
         printf("\n\t\tCountry: ");
         if (scanf("%99s", r.country) != 1)
         {
@@ -338,6 +383,18 @@ void createNewAcc(struct User u)
                 ;
             printf("\n\t\t  ✖ Invalid country name!\n");
             printf("\t\t  Press Enter to try again...");
+            getchar();
+            attempts++;
+            continue;
+        }
+
+        // Validate country name length
+        int countryLen = strlen(r.country);
+        if (countryLen < 2 || countryLen > 50)
+        {
+            printf("\n\t\t  ✖ Country name must be between 2 and 50 characters!\n");
+            printf("\t\t  Press Enter to try again...");
+            getchar();
             getchar();
             attempts++;
             continue;
@@ -363,7 +420,24 @@ void createNewAcc(struct User u)
             attempts++;
             continue;
         }
+        break;
+    }
 
+    if (attempts >= MAX_ATTEMPTS)
+    {
+        fclose(pf);
+        printf("\n✖ Too many invalid attempts. Returning to main menu...\n");
+        printf("Press Enter to continue...");
+        getchar();
+        getchar();
+        mainMenu(u);
+        return;
+    }
+
+    // Phone Number input loop
+    attempts = 0;
+    while (attempts < MAX_ATTEMPTS)
+    {
         printf("\n\t\tPhone Number: ");
         if (scanf("%d", &r.phone) != 1)
         {
@@ -387,6 +461,42 @@ void createNewAcc(struct User u)
             continue;
         }
 
+        // Validate phone number length (3-50 digits)
+        int phoneDigits = 0;
+        int tempPhone = r.phone;
+        while (tempPhone > 0)
+        {
+            phoneDigits++;
+            tempPhone /= 10;
+        }
+
+        if (phoneDigits < 3 || phoneDigits > 50)
+        {
+            printf("\n\t\t  ✖ Phone number must be between 3 and 50 digits!\n");
+            printf("\t\t  Press Enter to try again...");
+            getchar();
+            getchar();
+            attempts++;
+            continue;
+        }
+        break;
+    }
+
+    if (attempts >= MAX_ATTEMPTS)
+    {
+        fclose(pf);
+        printf("\n✖ Too many invalid attempts. Returning to main menu...\n");
+        printf("Press Enter to continue...");
+        getchar();
+        getchar();
+        mainMenu(u);
+        return;
+    }
+
+    // Deposit Amount input loop
+    attempts = 0;
+    while (attempts < MAX_ATTEMPTS)
+    {
         printf("\n\t\tDeposit Amount: $");
         if (scanf("%lf", &r.amount) != 1)
         {
@@ -410,22 +520,51 @@ void createNewAcc(struct User u)
             continue;
         }
 
+        if (r.amount > 1000000000000000)
+        {
+            printf("\n\t\t  ✖ Amount exceeds the maximum limit of $1,000,000,000,000,000!\n");
+            printf("\t\t  Press Enter to try again...");
+            getchar();
+            getchar();
+            attempts++;
+            continue;
+        }
+
         if (r.amount == 0)
         {
             printf("\n\t\t  ⚠ Warning: Depositing $0.00\n");
         }
+        break;
+    }
 
+    if (attempts >= MAX_ATTEMPTS)
+    {
+        fclose(pf);
+        printf("\n✖ Too many invalid attempts. Returning to main menu...\n");
+        printf("Press Enter to continue...");
+        getchar();
+        getchar();
+        mainMenu(u);
+        return;
+    }
+
+    // Account Type input loop
+    attempts = 0;
+    while (attempts < MAX_ATTEMPTS)
+    {
         printf("\n\n\t\t┌────────────────────────────────────────────────┐\n");
         printf("\t\t│  SELECT ACCOUNT TYPE:                          │\n");
         printf("\t\t├────────────────────────────────────────────────┤\n");
-        printf("\t\t│  → savings                                   │\n");
-        printf("\t\t│  → current                                   │\n");
-        printf("\t\t│  → fixed01  (1 year)                         │\n");
-        printf("\t\t│  → fixed02  (2 years)                        │\n");
-        printf("\t\t│  → fixed03  (3 years)                        │\n");
+        printf("\t\t│  [1] Savings                                   │\n");
+        printf("\t\t│  [2] Current                                   │\n");
+        printf("\t\t│  [3] Fixed01  (1 year)                         │\n");
+        printf("\t\t│  [4] Fixed02  (2 years)                        │\n");
+        printf("\t\t│  [5] Fixed03  (3 years)                        │\n");
         printf("\t\t└────────────────────────────────────────────────┘\n");
-        printf("\n\t\tEnter your choice: ");
-        if (scanf("%9s", r.accountType) != 1)
+        printf("\n\t\tEnter your choice (1-5): ");
+
+        int accountChoice;
+        if (scanf("%d", &accountChoice) != 1)
         {
             int c;
             while ((c = getchar()) != '\n' && c != EOF)
@@ -437,16 +576,28 @@ void createNewAcc(struct User u)
             continue;
         }
 
-        // Validate account type
-        if (strcmp(r.accountType, "savings") != 0 &&
-            strcmp(r.accountType, "current") != 0 &&
-            strcmp(r.accountType, "fixed01") != 0 &&
-            strcmp(r.accountType, "fixed02") != 0 &&
-            strcmp(r.accountType, "fixed03") != 0)
+        // Map choice to account type
+        switch (accountChoice)
         {
+        case 1:
+            strcpy(r.accountType, "savings");
+            break;
+        case 2:
+            strcpy(r.accountType, "current");
+            break;
+        case 3:
+            strcpy(r.accountType, "fixed01");
+            break;
+        case 4:
+            strcpy(r.accountType, "fixed02");
+            break;
+        case 5:
+            strcpy(r.accountType, "fixed03");
+            break;
+        default:
             printf("\n\t\t  ╔══════════════════════════════════════╗\n");
-            printf("\t\t  ║   ✖ INVALID ACCOUNT TYPE            ║\n");
-            printf("\t\t  ║   Please choose from the list       ║\n");
+            printf("\t\t  ║   ✖ INVALID CHOICE                  ║\n");
+            printf("\t\t  ║   Please choose 1-5                 ║\n");
             printf("\t\t  ╚══════════════════════════════════════╝\n");
             printf("\n\t\t  Press Enter to try again...");
             getchar();
@@ -454,30 +605,30 @@ void createNewAcc(struct User u)
             attempts++;
             continue;
         }
-
-        // Set user ID for this record
-        r.userId = u.id;
-        r.id = 0; // Will be auto-generated if needed
-
-        saveAccountToFile(pf, u, r);
-        fclose(pf);
-        printf("\n✔ Account created successfully!\n");
-        printf("Account number: %d\n", r.accountNbr);
-        printf("Initial balance: $%.2lf\n", r.amount);
-        success(u);
-        return;
+        break;
     }
-
-    fclose(pf);
 
     if (attempts >= MAX_ATTEMPTS)
     {
+        fclose(pf);
         printf("\n✖ Too many invalid attempts. Returning to main menu...\n");
         printf("Press Enter to continue...");
         getchar();
         getchar();
         mainMenu(u);
+        return;
     }
+
+    // Set user ID for this record
+    r.userId = u.id;
+    r.id = 0; // Will be auto-generated if needed
+
+    saveAccountToFile(pf, u, r);
+    fclose(pf);
+    printf("\n✔ Account created successfully!\n");
+    printf("Account number: %d\n", r.accountNbr);
+    printf("Initial balance: $%.2lf\n", r.amount);
+    success(u);
 }
 
 void checkAllAccounts(struct User u)
@@ -607,6 +758,14 @@ void updateAccountInfo(struct User u)
 
     if (choice == 1)
     {
+        printf("\n\t\t┌────────────────────────────────────────────────┐\n");
+        printf("\t\t│  SUGGESTED COUNTRIES:                          │\n");
+        printf("\t\t├────────────────────────────────────────────────┤\n");
+        printf("\t\t│  → USA          → UK           → Bahrain       │\n");
+        printf("\t\t│  → Canada       → Germany      → UAE           │\n");
+        printf("\t\t│  → India        → France       → Saudi Arabia  │\n");
+        printf("\t\t│  → Australia    → Japan        → Qatar         │\n");
+        printf("\t\t└────────────────────────────────────────────────┘\n");
         printf("\nEnter new country: ");
         if (scanf("%99s", records[idx].country) != 1)
         {
@@ -625,6 +784,22 @@ void updateAccountInfo(struct User u)
             while ((c = getchar()) != '\n' && c != EOF)
                 ;
             printf("\n✖ Invalid phone number!\n");
+            stayOrReturn(0, updateAccountInfo, u);
+            return;
+        }
+
+        // Validate phone number length (3-50 digits)
+        int phoneDigits = 0;
+        int tempPhone = records[idx].phone;
+        while (tempPhone > 0)
+        {
+            phoneDigits++;
+            tempPhone /= 10;
+        }
+
+        if (phoneDigits < 3 || phoneDigits > 50)
+        {
+            printf("\n✖ Phone number must be between 3 and 50 digits!\n");
             stayOrReturn(0, updateAccountInfo, u);
             return;
         }
@@ -883,6 +1058,15 @@ void makeTransaction(struct User u)
 
     if (choice == 1)
     {
+        if (amount > 100000)
+        {
+            system("clear");
+            printf("✖ Deposit limit exceeded!\n");
+            printf("Maximum deposit per transaction: $100,000.00\n");
+            printf("Requested amount: $%.2lf\n", amount);
+            stayOrReturn(0, makeTransaction, u);
+            return;
+        }
         records[idx].amount += amount;
         printf("\n✔ Deposit successful!\n");
         printf("Deposited: $%.2lf\n", amount);
