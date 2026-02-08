@@ -23,12 +23,19 @@ void loginMenu(char a[50], char pass[50])
     printf("\t\t│                                                │\n");
     printf("\t\t└────────────────────────────────────────────────┘\n");
     printf("\n\n");
-    printf("\t\t  Username: ");
-
-    if (scanf("%49s", a) != 1)
+    int userStatus = INPUT_INVALID;
+    while (userStatus != INPUT_OK)
     {
-        fprintf(stderr, "\nError reading username\n");
-        exit(1);
+        printf("\t\t  Username: ");
+        userStatus = readLineInput(a, 50);
+        if (userStatus == INPUT_EMPTY)
+        {
+            printf("\n\t\t  ✖ Username cannot be empty.\n\n");
+        }
+        else if (userStatus != INPUT_OK)
+        {
+            printf("\n\t\t  ✖ Invalid username input.\n\n");
+        }
     }
 
     // disabling echo
@@ -49,13 +56,20 @@ void loginMenu(char a[50], char pass[50])
     }
 
     printf("\n\t\t  Password: ");
-
-    if (scanf("%49s", pass) != 1)
+    int passStatus = INPUT_INVALID;
+    while (passStatus != INPUT_OK)
     {
-        // Restore terminal before exiting
-        tcsetattr(fileno(stdin), TCSANOW, &oflags);
-        fprintf(stderr, "\nError reading password\n");
-        exit(1);
+        passStatus = readLineInput(pass, 50);
+        if (passStatus == INPUT_EMPTY)
+        {
+            printf("\n\t\t  ✖ Password cannot be empty.\n\n");
+            printf("\t\t  Password: ");
+        }
+        else if (passStatus != INPUT_OK)
+        {
+            printf("\n\t\t  ✖ Invalid password input.\n\n");
+            printf("\t\t  Password: ");
+        }
     }
 
     // restore terminal

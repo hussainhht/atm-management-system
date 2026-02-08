@@ -93,13 +93,13 @@ void registerMenu(struct User *u)
         printf("\n\t\t-->> Register new user:\n");
 
         printf("\nEnter username: ");
-        if (scanf("%49s", name) != 1)
+        int nameStatus = readLineInput(name, sizeof(name));
+        if (nameStatus != INPUT_OK)
         {
-            // Clear input buffer
-            int c;
-            while ((c = getchar()) != '\n' && c != EOF)
-                ;
-            printf("\n✖ Invalid input. Try again.\n");
+            if (nameStatus == INPUT_EMPTY)
+                printf("\n✖ Username cannot be empty. Try again.\n");
+            else
+                printf("\n✖ Invalid input. Try again.\n");
             printf("Press Enter to continue...");
             getchar();
             attempts++;
@@ -117,13 +117,13 @@ void registerMenu(struct User *u)
         }
 
         printf("\nEnter password: ");
-        if (scanf("%49s", pass) != 1)
+        int passStatus = readLineInput(pass, sizeof(pass));
+        if (passStatus != INPUT_OK)
         {
-            // Clear input buffer
-            int c;
-            while ((c = getchar()) != '\n' && c != EOF)
-                ;
-            printf("\n✖ Invalid input. Try again.\n");
+            if (passStatus == INPUT_EMPTY)
+                printf("\n✖ Password cannot be empty. Try again.\n");
+            else
+                printf("\n✖ Invalid input. Try again.\n");
             printf("Press Enter to continue...");
             getchar();
             attempts++;

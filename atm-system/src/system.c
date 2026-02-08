@@ -1,7 +1,81 @@
 #include "header.h"
+#include <ctype.h>
 
 const char *RECORDS = "./data/records.txt";
 #define USERS_PATH "./data/users.txt"
+
+static void trimWhitespace(char *s)
+{
+    char *start = s;
+    while (*start && isspace((unsigned char)*start))
+        start++;
+    if (start != s)
+        memmove(s, start, strlen(start) + 1);
+
+    size_t len = strlen(s);
+    while (len > 0 && isspace((unsigned char)s[len - 1]))
+    {
+        s[len - 1] = '\0';
+        len--;
+    }
+}
+
+int readLineInput(char *buf, size_t size)
+{
+    if (!fgets(buf, size, stdin))
+        return INPUT_INVALID;
+    buf[strcspn(buf, "\n")] = '\0';
+    trimWhitespace(buf);
+    if (buf[0] == '\0')
+        return INPUT_EMPTY;
+    return INPUT_OK;
+}
+
+int readIntInput(int *out)
+{
+    char buf[64];
+    int st = readLineInput(buf, sizeof(buf));
+    if (st != INPUT_OK)
+        return st;
+
+    char *end = NULL;
+    long val = strtol(buf, &end, 10);
+    while (end && (*end == ' ' || *end == '\t'))
+        end++;
+    if (end && *end != '\0')
+        return INPUT_INVALID;
+    *out = (int)val;
+    return INPUT_OK;
+}
+
+int readDoubleInput(double *out)
+{
+    char buf[64];
+    int st = readLineInput(buf, sizeof(buf));
+    if (st != INPUT_OK)
+        return st;
+
+    char *end = NULL;
+    double val = strtod(buf, &end);
+    while (end && (*end == ' ' || *end == '\t'))
+        end++;
+    if (end && *end != '\0')
+        return INPUT_INVALID;
+    *out = val;
+    return INPUT_OK;
+}
+
+int readCharInput(char *out)
+{
+    char buf[8];
+    int st = readLineInput(buf, sizeof(buf));
+    if (st != INPUT_OK)
+        return st;
+    if (strlen(buf) != 1)
+        return INPUT_INVALID;
+    *out = buf[0];
+    return INPUT_OK;
+}
 
 int getUserIdByName(const char *name)
 {
@@ -81,13 +155,13 @@ void stayOrReturn(int notGood, void f(struct User u), struct User u)
         {
             printf("\nEnter 0 to try again, 1 to return to main menu and 2 to exit:");
 
-            if (scanf("%d", &option) != 1)
+            int status = readIntInput(&option);
+            if (status != INPUT_OK)
             {
-                // Clear input buffer
-                int c;
-                while ((c = getchar()) != '\n' && c != EOF)
-                    ;
-                printf("Invalid input! Please enter a number.\n");
+                if (status == INPUT_EMPTY)
+                    printf("Input cannot be empty! Please enter a number.\n");
+                else
+                    printf("Invalid input! Please enter a number.\n");
                 attempts++;
                 continue;
             }
@@ -126,13 +200,13 @@ void stayOrReturn(int notGood, void f(struct User u), struct User u)
         {
             printf("\nEnter 1 to go to the main menu and 0 to exit:");
 
-            if (scanf("%d", &option) != 1)
+            int status = readIntInput(&option);
+            if (status != INPUT_OK)
             {
-                // Clear input buffer
-                int c;
-                while ((c = getchar()) != '\n' && c != EOF)
-                    ;
-                printf("Invalid input! Please enter 0 or 1.\n");
+                if (status == INPUT_EMPTY)
+                    printf("Input cannot be empty! Please enter 0 or 1.\n");
+                else
+                    printf("Invalid input! Please enter 0 or 1.\n");
                 attempts++;
                 continue;
             }
@@ -180,13 +254,13 @@ void success(struct User u)
     {
         printf("Enter 1 to go to the main menu and 0 to exit!\n");
 
-        if (scanf("%d", &option) != 1)
+        int status = readIntInput(&option);
+        if (status != INPUT_OK)
         {
-            // Clear input buffer
-            int c;
-            while ((c = getchar()) != '\n' && c != EOF)
-                ;
-            printf("Invalid input! Please enter 0 or 1.\n");
+            if (status == INPUT_EMPTY)
+                printf("Input cannot be empty! Please enter 0 or 1.\n");
+            else
+                printf("Invalid input! Please enter 0 or 1.\n");
             attempts++;
             continue;
         }
@@ -249,11 +323,26 @@ void createNewAcc(struct User u)
     while (attempts < MAX_ATTEMPTS)
     {
         printf("\t\tToday's Date (mm/dd/yyyy): ");
-        if (scanf("%d/%d/%d", &r.deposit.month, &r.deposit.day, &r.deposit.year) != 3)
+        char dateInput[32];
+        int dateStatus = readLineInput(dateInput, sizeof(dateInput));
+        if (dateStatus != INPUT_OK)
         {
-            int c;
-            while ((c = getchar()) != '\n' && c != EOF)
-                ;
+            printf("\n\t\t  ╔══════════════════════════════════════╗\n");
+            if (dateStatus == INPUT_EMPTY)
+                printf("\t\t  ║   ✖ DATE CANNOT BE EMPTY            ║\n");
+            else
+                printf("\t\t  ║   ✖ INVALID DATE FORMAT             ║\n");
+            printf("\t\t  ║   Please use mm/dd/yyyy format      ║\n");
+            printf("\t\t  ╚══════════════════════════════════════╝\n");
+            printf("\n\t\t  Press Enter to try again...");
+            getchar();
+            attempts++;
+            continue;
+        }
+
+        char extra;
+        if (sscanf(dateInput, "%d/%d/%d %c", &r.deposit.month, &r.deposit.day, &r.deposit.year, &extra) != 3)
+        {
             printf("\n\t\t  ╔══════════════════════════════════════╗\n");
             printf("\t\t  ║   ✖ INVALID DATE FORMAT             ║\n");
             printf("\t\t  ║   Please use mm/dd/yyyy format      ║\n");
@@ -298,13 +387,14 @@ void createNewAcc(struct User u)
     while (attempts < MAX_ATTEMPTS)
     {
         printf("\n\t\tAccount Number: ");
-        if (scanf("%d", &r.accountNbr) != 1)
+        int accStatus = readIntInput(&r.accountNbr);
+        if (accStatus != INPUT_OK)
         {
-            int c;
-            while ((c = getchar()) != '\n' && c != EOF)
-                ;
             printf("\n\t\t  ╔══════════════════════════════════════╗\n");
-            printf("\t\t  ║   ✖ INVALID ACCOUNT NUMBER          ║\n");
+            if (accStatus == INPUT_EMPTY)
+                printf("\t\t  ║   ✖ ACCOUNT NUMBER CANNOT BE EMPTY ║\n");
+            else
+                printf("\t\t  ║   ✖ INVALID ACCOUNT NUMBER          ║\n");
             printf("\t\t  ║   Please enter a valid number       ║\n");
             printf("\t\t  ╚══════════════════════════════════════╝\n");
             printf("\n\t\t  Press Enter to try again...");
@@ -376,12 +466,13 @@ void createNewAcc(struct User u)
         printf("\t\t│  → Australia    → Japan        → Qatar         │\n");
         printf("\t\t└────────────────────────────────────────────────┘\n");
         printf("\n\t\tCountry: ");
-        if (scanf("%99s", r.country) != 1)
+        int countryStatus = readLineInput(r.country, sizeof(r.country));
+        if (countryStatus != INPUT_OK)
         {
-            int c;
-            while ((c = getchar()) != '\n' && c != EOF)
-                ;
-            printf("\n\t\t  ✖ Invalid country name!\n");
+            if (countryStatus == INPUT_EMPTY)
+                printf("\n\t\t  ✖ Country name cannot be empty!\n");
+            else
+                printf("\n\t\t  ✖ Invalid country name!\n");
             printf("\t\t  Press Enter to try again...");
             getchar();
             attempts++;
@@ -394,7 +485,6 @@ void createNewAcc(struct User u)
         {
             printf("\n\t\t  ✖ Country name must be between 2 and 50 characters!\n");
             printf("\t\t  Press Enter to try again...");
-            getchar();
             getchar();
             attempts++;
             continue;
@@ -415,7 +505,6 @@ void createNewAcc(struct User u)
         {
             printf("\n\t\t  ✖ Country must contain letters!\n");
             printf("\t\t  Press Enter to try again...");
-            getchar();
             getchar();
             attempts++;
             continue;
@@ -439,12 +528,13 @@ void createNewAcc(struct User u)
     while (attempts < MAX_ATTEMPTS)
     {
         printf("\n\t\tPhone Number: ");
-        if (scanf("%d", &r.phone) != 1)
+        int phoneStatus = readIntInput(&r.phone);
+        if (phoneStatus != INPUT_OK)
         {
-            int c;
-            while ((c = getchar()) != '\n' && c != EOF)
-                ;
-            printf("\n\t\t  ✖ Invalid phone number!\n");
+            if (phoneStatus == INPUT_EMPTY)
+                printf("\n\t\t  ✖ Phone number cannot be empty!\n");
+            else
+                printf("\n\t\t  ✖ Invalid phone number!\n");
             printf("\t\t  Press Enter to try again...");
             getchar();
             attempts++;
@@ -498,12 +588,13 @@ void createNewAcc(struct User u)
     while (attempts < MAX_ATTEMPTS)
     {
         printf("\n\t\tDeposit Amount: $");
-        if (scanf("%lf", &r.amount) != 1)
+        int amountStatus = readDoubleInput(&r.amount);
+        if (amountStatus != INPUT_OK)
         {
-            int c;
-            while ((c = getchar()) != '\n' && c != EOF)
-                ;
-            printf("\n\t\t  ✖ Invalid amount!\n");
+            if (amountStatus == INPUT_EMPTY)
+                printf("\n\t\t  ✖ Amount cannot be empty!\n");
+            else
+                printf("\n\t\t  ✖ Invalid amount!\n");
             printf("\t\t  Press Enter to try again...");
             getchar();
             attempts++;
@@ -564,12 +655,13 @@ void createNewAcc(struct User u)
         printf("\n\t\tEnter your choice (1-5): ");
 
         int accountChoice;
-        if (scanf("%d", &accountChoice) != 1)
+        int accountStatus = readIntInput(&accountChoice);
+        if (accountStatus != INPUT_OK)
         {
-            int c;
-            while ((c = getchar()) != '\n' && c != EOF)
-                ;
-            printf("\n\t\t  ✖ Invalid input!\n");
+            if (accountStatus == INPUT_EMPTY)
+                printf("\n\t\t  ✖ Choice cannot be empty!\n");
+            else
+                printf("\n\t\t  ✖ Invalid input!\n");
             printf("\t\t  Press Enter to try again...");
             getchar();
             attempts++;
@@ -683,12 +775,13 @@ void updateAccountInfo(struct User u)
     system("clear");
     printf("\t\t===== Update Account Information =====\n\n");
     printf("Enter account number: ");
-    if (scanf("%d", &accountNbr) != 1)
+    int accStatus = readIntInput(&accountNbr);
+    if (accStatus != INPUT_OK)
     {
-        int c;
-        while ((c = getchar()) != '\n' && c != EOF)
-            ;
-        printf("\n✖ Invalid input! Please enter a valid account number.\n");
+        if (accStatus == INPUT_EMPTY)
+            printf("\n✖ Account number cannot be empty.\n");
+        else
+            printf("\n✖ Invalid input! Please enter a valid account number.\n");
         stayOrReturn(0, updateAccountInfo, u);
         return;
     }
@@ -746,12 +839,13 @@ void updateAccountInfo(struct User u)
     printf("[1] Country\n");
     printf("[2] Phone number\n");
     printf("Choice: ");
-    if (scanf("%d", &choice) != 1)
+    int choiceStatus = readIntInput(&choice);
+    if (choiceStatus != INPUT_OK)
     {
-        int c;
-        while ((c = getchar()) != '\n' && c != EOF)
-            ;
-        printf("\n✖ Invalid input!\n");
+        if (choiceStatus == INPUT_EMPTY)
+            printf("\n✖ Choice cannot be empty!\n");
+        else
+            printf("\n✖ Invalid input!\n");
         stayOrReturn(0, updateAccountInfo, u);
         return;
     }
@@ -767,23 +861,29 @@ void updateAccountInfo(struct User u)
         printf("\t\t│  → Australia    → Japan        → Qatar         │\n");
         printf("\t\t└────────────────────────────────────────────────┘\n");
         printf("\nEnter new country: ");
-        if (scanf("%99s", records[idx].country) != 1)
+        int countryStatus = readLineInput(records[idx].country, sizeof(records[idx].country));
+        if (countryStatus != INPUT_OK)
         {
-            printf("\n✖ Invalid country name!\n");
+            if (countryStatus == INPUT_EMPTY)
+                printf("\n✖ Country name cannot be empty!\n");
+            else
+                printf("\n✖ Invalid country name!\n");
             stayOrReturn(0, updateAccountInfo, u);
             return;
         }
+
         printf("\n✔ Country updated successfully!\n");
     }
     else if (choice == 2)
     {
         printf("\nEnter new phone number: ");
-        if (scanf("%d", &records[idx].phone) != 1 || records[idx].phone <= 0)
+        int phoneStatus = readIntInput(&records[idx].phone);
+        if (phoneStatus != INPUT_OK || records[idx].phone <= 0)
         {
-            int c;
-            while ((c = getchar()) != '\n' && c != EOF)
-                ;
-            printf("\n✖ Invalid phone number!\n");
+            if (phoneStatus == INPUT_EMPTY)
+                printf("\n✖ Phone number cannot be empty!\n");
+            else
+                printf("\n✖ Invalid phone number!\n");
             stayOrReturn(0, updateAccountInfo, u);
             return;
         }
@@ -860,12 +960,13 @@ void checkAccountDetails(struct User u)
     system("clear");
     printf("\t\t===== Check Account Details =====\n\n");
     printf("Enter account number: ");
-    if (scanf("%d", &accNbr) != 1)
+    int accStatus = readIntInput(&accNbr);
+    if (accStatus != INPUT_OK)
     {
-        int c;
-        while ((c = getchar()) != '\n' && c != EOF)
-            ;
-        printf("\n✖ Invalid input! Please enter a valid account number.\n");
+        if (accStatus == INPUT_EMPTY)
+            printf("\n✖ Account number cannot be empty.\n");
+        else
+            printf("\n✖ Invalid input! Please enter a valid account number.\n");
         stayOrReturn(0, checkAccountDetails, u);
         return;
     }
@@ -955,12 +1056,13 @@ void makeTransaction(struct User u)
     system("clear");
     printf("\t\t===== Make Transaction =====\n\n");
     printf("Enter account number: ");
-    if (scanf("%d", &accNbr) != 1)
+    int accStatus = readIntInput(&accNbr);
+    if (accStatus != INPUT_OK)
     {
-        int c;
-        while ((c = getchar()) != '\n' && c != EOF)
-            ;
-        printf("\n✖ Invalid input! Please enter a valid account number.\n");
+        if (accStatus == INPUT_EMPTY)
+            printf("\n✖ Account number cannot be empty.\n");
+        else
+            printf("\n✖ Invalid input! Please enter a valid account number.\n");
         stayOrReturn(0, makeTransaction, u);
         return;
     }
@@ -1030,20 +1132,26 @@ void makeTransaction(struct User u)
     printf("[1] Deposit\n");
     printf("[2] Withdraw\n");
     printf("Choice: ");
-    if (scanf("%d", &choice) != 1)
+    int choiceStatus = readIntInput(&choice);
+    if (choiceStatus != INPUT_OK)
     {
+        if (choiceStatus == INPUT_EMPTY)
+            printf("\n✖ Choice cannot be empty!\n");
+        else
+            printf("\n✖ Invalid choice!\n");
         stayOrReturn(0, makeTransaction, u);
         return;
     }
 
     printf("Enter amount: $");
-    if (scanf("%lf", &amount) != 1)
+    int amountStatus = readDoubleInput(&amount);
+    if (amountStatus != INPUT_OK)
     {
-        int c;
-        while ((c = getchar()) != '\n' && c != EOF)
-            ;
         system("clear");
-        printf("✖ Invalid amount! Please enter a valid number.\n");
+        if (amountStatus == INPUT_EMPTY)
+            printf("✖ Amount cannot be empty!\n");
+        else
+            printf("✖ Invalid amount! Please enter a valid number.\n");
         stayOrReturn(0, makeTransaction, u);
         return;
     }
@@ -1133,12 +1241,13 @@ void removeExistingAccount(struct User u)
     printf("\t\t===== Remove Existing Account =====\n\n");
     printf("⚠ WARNING: This action cannot be undone!\n\n");
     printf("Enter account number to remove: ");
-    if (scanf("%d", &accNbr) != 1)
+    int accStatus = readIntInput(&accNbr);
+    if (accStatus != INPUT_OK)
     {
-        int c;
-        while ((c = getchar()) != '\n' && c != EOF)
-            ;
-        printf("\n✖ Invalid input! Please enter a valid account number.\n");
+        if (accStatus == INPUT_EMPTY)
+            printf("\n✖ Account number cannot be empty.\n");
+        else
+            printf("\n✖ Invalid input! Please enter a valid account number.\n");
         stayOrReturn(0, removeExistingAccount, u);
         return;
     }
@@ -1203,7 +1312,16 @@ void removeExistingAccount(struct User u)
     printf("Account type: %s\n\n", records[foundIdx].accountType);
 
     printf("Are you sure you want to delete this account? (y/n): ");
-    scanf(" %c", &confirmation);
+    int confirmStatus = readCharInput(&confirmation);
+    if (confirmStatus != INPUT_OK)
+    {
+        if (confirmStatus == INPUT_EMPTY)
+            printf("\n✖ Confirmation cannot be empty.\n");
+        else
+            printf("\n✖ Invalid confirmation input.\n");
+        stayOrReturn(1, removeExistingAccount, u);
+        return;
+    }
 
     if (confirmation != 'y' && confirmation != 'Y')
     {
@@ -1259,12 +1377,13 @@ void transferOwnership(struct User u)
     printf("⚠ WARNING: This will transfer account ownership to another user!\n\n");
 
     printf("Enter account number to transfer: ");
-    if (scanf("%d", &accNbr) != 1)
+    int accStatus = readIntInput(&accNbr);
+    if (accStatus != INPUT_OK)
     {
-        int c;
-        while ((c = getchar()) != '\n' && c != EOF)
-            ;
-        printf("\n✖ Invalid input! Please enter a valid account number.\n");
+        if (accStatus == INPUT_EMPTY)
+            printf("\n✖ Account number cannot be empty.\n");
+        else
+            printf("\n✖ Invalid input! Please enter a valid account number.\n");
         stayOrReturn(0, transferOwnership, u);
         return;
     }
@@ -1277,12 +1396,13 @@ void transferOwnership(struct User u)
     }
 
     printf("Enter new owner's username: ");
-    if (scanf("%49s", newOwner) != 1)
+    int ownerStatus = readLineInput(newOwner, sizeof(newOwner));
+    if (ownerStatus != INPUT_OK)
     {
-        int c;
-        while ((c = getchar()) != '\n' && c != EOF)
-            ;
-        printf("\n✖ Invalid username!\n");
+        if (ownerStatus == INPUT_EMPTY)
+            printf("\n✖ Username cannot be empty!\n");
+        else
+            printf("\n✖ Invalid username!\n");
         stayOrReturn(0, transferOwnership, u);
         return;
     }
@@ -1356,7 +1476,16 @@ void transferOwnership(struct User u)
     printf("Balance: $%.2lf\n\n", records[idx].amount);
 
     printf("Are you sure you want to transfer this account? (y/n): ");
-    scanf(" %c", &confirmation);
+    int confirmStatus = readCharInput(&confirmation);
+    if (confirmStatus != INPUT_OK)
+    {
+        if (confirmStatus == INPUT_EMPTY)
+            printf("\n✖ Confirmation cannot be empty.\n");
+        else
+            printf("\n✖ Invalid confirmation input.\n");
+        stayOrReturn(1, transferOwnership, u);
+        return;
+    }
 
     if (confirmation != 'y' && confirmation != 'Y')
     {

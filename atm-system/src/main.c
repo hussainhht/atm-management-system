@@ -38,14 +38,14 @@ void mainMenu(struct User u)
     printf("\t\t└────────────────────────────────────────────────┘\n");
     printf("\n\t\t  Enter your choice: ");
 
-    if (scanf("%d", &option) != 1)
+    int status = readIntInput(&option);
+    if (status != INPUT_OK)
     {
-        // Clear input buffer on error
-        int c;
-        while ((c = getchar()) != '\n' && c != EOF)
-            ;
         printf("\n\n\t\t  ╔══════════════════════════════════════╗\n");
-        printf("\t\t  ║   ✖ INVALID INPUT                    ║\n");
+        if (status == INPUT_EMPTY)
+            printf("\t\t  ║   ✖ INPUT CANNOT BE EMPTY           ║\n");
+        else
+            printf("\t\t  ║   ✖ INVALID INPUT                    ║\n");
         printf("\t\t  ║   Please enter a number (1-8)        ║\n");
         printf("\t\t  ╚══════════════════════════════════════╝\n");
         printf("\n\t\t  Press Enter to continue...");
@@ -140,13 +140,13 @@ void initMenu(struct User *u)
 
     while (!r && attempts < MAX_ATTEMPTS)
     {
-        if (scanf("%d", &option) != 1)
+        int status = readIntInput(&option);
+        if (status != INPUT_OK)
         {
-            // Clear input buffer on scanf error
-            int c;
-            while ((c = getchar()) != '\n' && c != EOF)
-                ;
-            printf("\nInvalid input! Please enter a number (1-3): ");
+            if (status == INPUT_EMPTY)
+                printf("\nInput cannot be empty! Please enter a number (1-3): ");
+            else
+                printf("\nInvalid input! Please enter a number (1-3): ");
             attempts++;
             continue;
         }

@@ -29,6 +29,15 @@ struct User
     char password[50];
 };
 
+#define INPUT_OK 1
+#define INPUT_EMPTY 0
+#define INPUT_INVALID -1
+
+int readLineInput(char *buf, size_t size);
+int readIntInput(int *out);
+int readDoubleInput(double *out);
+int readCharInput(char *out);
+
 // authentication functions
 void loginMenu(char a[50], char pass[50]);
 void registerMenu(struct User *u);
@@ -40,11 +49,7 @@ void removeExistingAccount(struct User u);
 void transferOwnership(struct User u);
 int getUserIdByName(const char *name);
 
-
-
-
 // system function
 void createNewAcc(struct User u);
 void mainMenu(struct User u);
 void checkAllAccounts(struct User u);
-
