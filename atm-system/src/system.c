@@ -20,6 +20,16 @@ static void trimWhitespace(char *s)
     }
 }
 
+static int containsSpace(const char *s)
+{
+    for (int i = 0; s[i] != '\0'; i++)
+    {
+        if (isspace((unsigned char)s[i]))
+            return 1;
+    }
+    return 0;
+}
+
 int readLineInput(char *buf, size_t size)
 {
     if (!fgets(buf, size, stdin))
@@ -28,6 +38,8 @@ int readLineInput(char *buf, size_t size)
     trimWhitespace(buf);
     if (buf[0] == '\0')
         return INPUT_EMPTY;
+    if (containsSpace(buf))
+        return INPUT_INVALID;
     return INPUT_OK;
 }
 
@@ -145,9 +157,9 @@ void stayOrReturn(int notGood, void f(struct User u), struct User u)
         system("clear");
         printf("\n\n");
         printf("\t\t  ╔════════════════════════════════════════╗\n");
-        printf("\t\t  ║   ✖ ERROR                             ║\n");
-        printf("\t\t  ║   Account does not exist              ║\n");
-        printf("\t\t  ║   Please verify and try again         ║\n");
+        printf("\t\t  ║   ✖ ERROR                              ║\n");
+        printf("\t\t  ║   Account does not exist               ║\n");
+        printf("\t\t  ║   Please verify and try again          ║\n");
         printf("\t\t  ╚════════════════════════════════════════╝\n");
         printf("\n");
 
@@ -1175,7 +1187,7 @@ void makeTransaction(struct User u)
 
     if (choice == 1)
     {
-        if (amount > 100000)
+        if (amount > 1000000000000000)
         {
             system("clear");
             printf("✖ Deposit limit exceeded!\n");
