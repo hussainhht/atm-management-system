@@ -758,30 +758,54 @@ void checkAllAccounts(struct User u)
     }
 
     system("clear");
-    printf("\t\t====== All accounts from user, %s =====\n\n", u.name);
+    printf("\n\n");
+    printf("\t\t╔════════════════════════════════════════════════╗\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t║          VIEW ALL ACCOUNTS                     ║\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t╚════════════════════════════════════════════════╝\n");
+    printf("\n");
+    printf("\t\t┌────────────────────────────────────────────────┐\n");
+    printf("\t\t│  Account Holder: %-29s│\n", u.name);
+    printf("\t\t└────────────────────────────────────────────────┘\n");
+    printf("\n");
 
     int found = 0;
+    int accountCount = 0;
     while (getAccountFromFile(pf, userName, &r))
     {
         if (strcmp(userName, u.name) == 0)
         {
             found = 1;
-            printf("_____________________\n");
-            printf("\nAccount number:%d\nDeposit Date:%d/%d/%d \ncountry:%s \nPhone number:%d \nAmount deposited: $%.2f \nType Of Account:%s\n",
-                   r.accountNbr,
-                   r.deposit.day,
-                   r.deposit.month,
-                   r.deposit.year,
-                   r.country,
-                   r.phone,
-                   r.amount,
-                   r.accountType);
+            accountCount++;
+            printf("\t\t┌────────────────────────────────────────────────┐\n");
+            printf("\t\t│  ACCOUNT #%-3d                                  │\n", accountCount);
+            printf("\t\t├────────────────────────────────────────────────┤\n");
+            printf("\t\t│  Account Number    : %-24d│\n", r.accountNbr);
+            printf("\t\t│  Account Type      : %-24s│\n", r.accountType);
+            printf("\t\t│  Balance           : $%-23.2f│\n", r.amount);
+            printf("\t\t│  Deposit Date      : %02d/%02d/%-19d│\n", r.deposit.month, r.deposit.day, r.deposit.year);
+            printf("\t\t│  Country           : %-24s│\n", r.country);
+            printf("\t\t│  Phone Number      : %-24d│\n", r.phone);
+            printf("\t\t└────────────────────────────────────────────────┘\n");
+            printf("\n");
         }
     }
 
     if (!found)
     {
-        printf("\n✖ No accounts found for this user.\n");
+        printf("\t\t┌────────────────────────────────────────────────┐\n");
+        printf("\t\t│  ✖ NO ACCOUNTS FOUND                           │\n");
+        printf("\t\t│                                                │\n");
+        printf("\t\t│  You don't have any accounts yet.              │\n");
+        printf("\t\t│  Create a new account to get started.          │\n");
+        printf("\t\t└────────────────────────────────────────────────┘\n");
+    }
+    else
+    {
+        printf("\t\t┌────────────────────────────────────────────────┐\n");
+        printf("\t\t│  Total Accounts: %-33d│\n", accountCount);
+        printf("\t\t└────────────────────────────────────────────────┘\n");
     }
 
     fclose(pf);
@@ -794,8 +818,14 @@ void updateAccountInfo(struct User u)
     int choice;
 
     system("clear");
-    printf("\t\t===== Update Account Information =====\n\n");
-    printf("Enter account number: ");
+    printf("\n\n");
+    printf("\t\t╔════════════════════════════════════════════════╗\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t║       UPDATE ACCOUNT INFORMATION               ║\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t╚════════════════════════════════════════════════╝\n");
+    printf("\n");
+    printf("\t\tEnter account number: ");
     int accStatus = readIntInput(&accountNbr);
     if (accStatus != INPUT_OK)
     {
@@ -856,10 +886,14 @@ void updateAccountInfo(struct User u)
         return;
     }
 
-    printf("\nWhat do you want to update?\n");
-    printf("[1] Country\n");
-    printf("[2] Phone number\n");
-    printf("Choice: ");
+    printf("\n");
+    printf("\t\t┌────────────────────────────────────────────────┐\n");
+    printf("\t\t│  SELECT FIELD TO UPDATE:                       │\n");
+    printf("\t\t├────────────────────────────────────────────────┤\n");
+    printf("\t\t│  [1] Country                                   │\n");
+    printf("\t\t│  [2] Phone Number                              │\n");
+    printf("\t\t└────────────────────────────────────────────────┘\n");
+    printf("\n\t\tEnter your choice: ");
     int choiceStatus = readIntInput(&choice);
     if (choiceStatus != INPUT_OK)
     {
@@ -881,7 +915,7 @@ void updateAccountInfo(struct User u)
         printf("\t\t│  → India        → France       → Saudi Arabia  │\n");
         printf("\t\t│  → Australia    → Japan        → Qatar         │\n");
         printf("\t\t└────────────────────────────────────────────────┘\n");
-        printf("\nEnter new country: ");
+        printf("\n\t\tEnter new country: ");
         int countryStatus = readLineInput(records[idx].country, sizeof(records[idx].country));
         if (countryStatus != INPUT_OK)
         {
@@ -893,11 +927,13 @@ void updateAccountInfo(struct User u)
             return;
         }
 
-        printf("\n✔ Country updated successfully!\n");
+        printf("\n\n\t\t┌────────────────────────────────────────────────┐\n");
+        printf("\t\t│  ✔ COUNTRY UPDATED SUCCESSFULLY                │\n");
+        printf("\t\t└────────────────────────────────────────────────┘\n");
     }
     else if (choice == 2)
     {
-        printf("\nEnter new phone number: ");
+        printf("\n\t\tEnter new phone number: ");
         int phoneStatus = readIntInput(&records[idx].phone);
         if (phoneStatus != INPUT_OK || records[idx].phone <= 0)
         {
@@ -924,7 +960,9 @@ void updateAccountInfo(struct User u)
             stayOrReturn(0, updateAccountInfo, u);
             return;
         }
-        printf("\n✔ Phone number updated successfully!\n");
+        printf("\n\n\t\t┌────────────────────────────────────────────────┐\n");
+        printf("\t\t│  ✔ PHONE NUMBER UPDATED SUCCESSFULLY           │\n");
+        printf("\t\t└────────────────────────────────────────────────┘\n");
     }
     else
     {
@@ -979,8 +1017,13 @@ void checkAccountDetails(struct User u)
 {
     int accNbr;
     system("clear");
-    printf("\t\t===== Check Account Details =====\n\n");
-    printf("Enter account number: ");
+    printf("\n\n");
+    printf("\t\t╔════════════════════════════════════════════════╗\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t║         CHECK ACCOUNT DETAILS                  ║\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t╚════════════════════════════════════════════════╝\n");
+    printf("\n\t\tEnter account number: ");
     int accStatus = readIntInput(&accNbr);
     if (accStatus != INPUT_OK)
     {
@@ -1031,32 +1074,45 @@ void checkAccountDetails(struct User u)
     }
 
     system("clear");
-    printf("\t\t===== Account Details =====\n\n");
-    printf("Account number: %d\n", r.accountNbr);
-    printf("Deposit date: %d/%d/%d\n", r.deposit.month, r.deposit.day, r.deposit.year);
-    printf("Country: %s\n", r.country);
-    printf("Phone number: %d\n", r.phone);
-    printf("Amount deposited: $%.2lf\n", r.amount);
-    printf("Account type: %s\n\n", r.accountType);
+    printf("\n\n");
+    printf("\t\t╔════════════════════════════════════════════════╗\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t║            ACCOUNT DETAILS                     ║\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t╚════════════════════════════════════════════════╝\n");
+    printf("\n");
+    printf("\t\t┌────────────────────────────────────────────────┐\n");
+    printf("\t\t│  ACCOUNT INFORMATION                           │\n");
+    printf("\t\t├────────────────────────────────────────────────┤\n");
+    printf("\t\t│  Account Number    : %-24d│\n", r.accountNbr);
+    printf("\t\t│  Account Type      : %-24s│\n", r.accountType);
+    printf("\t\t│  Current Balance   : $%-23.2lf│\n", r.amount);
+    printf("\t\t│  Deposit Date      : %02d/%02d/%-19d│\n", r.deposit.month, r.deposit.day, r.deposit.year);
+    printf("\t\t│  Country           : %-24s│\n", r.country);
+    printf("\t\t│  Phone Number      : %-24d│\n", r.phone);
+    printf("\t\t├────────────────────────────────────────────────┤\n");
 
     if (strcmp(r.accountType, "current") == 0)
     {
-        printf("Interest: No interest for current accounts.\n");
+        printf("\t\t│  Interest Rate     : N/A (Current Account)     │\n");
+        printf("\t\t│  Yearly Interest   : $0.00                     │\n");
     }
     else
     {
         double rate = getRate(r.accountType);
         if (rate <= 0.0)
         {
-            printf("Interest: Unknown account type.\n");
+            printf("\t\t│  Interest Rate     : Unknown                   │\n");
+            printf("\t\t│  Yearly Interest   : $0.00                     │\n");
         }
         else
         {
             double yearlyInterest = r.amount * rate;
-            printf("Interest rate: %.0lf%%\n", rate * 100.0);
-            printf("Estimated yearly interest: $%.2lf\n", yearlyInterest);
+            printf("\t\t│  Interest Rate     : %.0lf%%                        │\n", rate * 100.0);
+            printf("\t\t│  Yearly Interest   : $%-23.2lf│\n", yearlyInterest);
         }
     }
+    printf("\t\t└────────────────────────────────────────────────┘\n");
 
     success(u);
 }
@@ -1075,8 +1131,13 @@ void makeTransaction(struct User u)
     double amount;
 
     system("clear");
-    printf("\t\t===== Make Transaction =====\n\n");
-    printf("Enter account number: ");
+    printf("\n\n");
+    printf("\t\t╔════════════════════════════════════════════════╗\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t║          MAKE TRANSACTION                      ║\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t╚════════════════════════════════════════════════╝\n");
+    printf("\n\t\tEnter account number: ");
     int accStatus = readIntInput(&accNbr);
     if (accStatus != INPUT_OK)
     {
@@ -1143,16 +1204,29 @@ void makeTransaction(struct User u)
     if (isFixedType(records[idx].accountType))
     {
         system("clear");
-        printf("✖ Transactions are not allowed for %s accounts.\n", records[idx].accountType);
+        printf("\n\n");
+        printf("\t\t┌────────────────────────────────────────────────┐\n");
+        printf("\t\t│  ✖ TRANSACTION NOT ALLOWED                     │\n");
+        printf("\t\t├────────────────────────────────────────────────┤\n");
+        printf("\t\t│  Transactions are not permitted for            │\n");
+        printf("\t\t│  Fixed Deposit accounts (%s)               │\n", records[idx].accountType);
+        printf("\t\t└────────────────────────────────────────────────┘\n");
         stayOrReturn(0, makeTransaction, u);
         return;
     }
 
-    printf("\nCurrent balance: $%.2lf\n", records[idx].amount);
-    printf("\nChoose transaction:\n");
-    printf("[1] Deposit\n");
-    printf("[2] Withdraw\n");
-    printf("Choice: ");
+    printf("\n");
+    printf("\t\t┌────────────────────────────────────────────────┐\n");
+    printf("\t\t│  Current Balance: $%-28.2lf│\n", records[idx].amount);
+    printf("\t\t└────────────────────────────────────────────────┘\n");
+    printf("\n");
+    printf("\t\t┌────────────────────────────────────────────────┐\n");
+    printf("\t\t│  SELECT TRANSACTION TYPE:                      │\n");
+    printf("\t\t├────────────────────────────────────────────────┤\n");
+    printf("\t\t│  [1] Deposit                                   │\n");
+    printf("\t\t│  [2] Withdraw                                  │\n");
+    printf("\t\t└────────────────────────────────────────────────┘\n");
+    printf("\n\t\tEnter your choice: ");
     int choiceStatus = readIntInput(&choice);
     if (choiceStatus != INPUT_OK)
     {
@@ -1164,7 +1238,7 @@ void makeTransaction(struct User u)
         return;
     }
 
-    printf("Enter amount: $");
+    printf("\n\t\tEnter amount: $");
     int amountStatus = readDoubleInput(&amount);
     if (amountStatus != INPUT_OK)
     {
@@ -1197,9 +1271,12 @@ void makeTransaction(struct User u)
             return;
         }
         records[idx].amount += amount;
-        printf("\n✔ Deposit successful!\n");
-        printf("Deposited: $%.2lf\n", amount);
-        printf("New balance: $%.2lf\n", records[idx].amount);
+        printf("\n\n\t\t┌────────────────────────────────────────────────┐\n");
+        printf("\t\t│  ✔ DEPOSIT SUCCESSFUL                          │\n");
+        printf("\t\t├────────────────────────────────────────────────┤\n");
+        printf("\t\t│  Deposited Amount  : $%-24.2lf│\n", amount);
+        printf("\t\t│  New Balance       : $%-24.2lf│\n", records[idx].amount);
+        printf("\t\t└────────────────────────────────────────────────┘\n");
     }
     else if (choice == 2)
     {
@@ -1213,9 +1290,12 @@ void makeTransaction(struct User u)
             return;
         }
         records[idx].amount -= amount;
-        printf("\n✔ Withdrawal successful!\n");
-        printf("Withdrawn: $%.2lf\n", amount);
-        printf("New balance: $%.2lf\n", records[idx].amount);
+        printf("\n\n\t\t┌────────────────────────────────────────────────┐\n");
+        printf("\t\t│  ✔ WITHDRAWAL SUCCESSFUL                       │\n");
+        printf("\t\t├────────────────────────────────────────────────┤\n");
+        printf("\t\t│  Withdrawn Amount  : $%-24.2lf│\n", amount);
+        printf("\t\t│  New Balance       : $%-24.2lf│\n", records[idx].amount);
+        printf("\t\t└────────────────────────────────────────────────┘\n");
     }
     else
     {
@@ -1259,9 +1339,17 @@ void removeExistingAccount(struct User u)
     char confirmation;
 
     system("clear");
-    printf("\t\t===== Remove Existing Account =====\n\n");
-    printf("⚠ WARNING: This action cannot be undone!\n\n");
-    printf("Enter account number to remove: ");
+    printf("\n\n");
+    printf("\t\t╔════════════════════════════════════════════════╗\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t║         REMOVE EXISTING ACCOUNT                ║\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t╚════════════════════════════════════════════════╝\n");
+    printf("\n");
+    printf("\t\t┌────────────────────────────────────────────────┐\n");
+    printf("\t\t│  ⚠ WARNING: This action cannot be undone!      │\n");
+    printf("\t\t└────────────────────────────────────────────────┘\n");
+    printf("\n\t\tEnter account number to remove: ");
     int accStatus = readIntInput(&accNbr);
     if (accStatus != INPUT_OK)
     {
@@ -1327,12 +1415,15 @@ void removeExistingAccount(struct User u)
     }
 
     // Show account details and ask for confirmation
-    printf("\nAccount found:\n");
-    printf("Account number: %d\n", records[foundIdx].accountNbr);
-    printf("Balance: $%.2lf\n", records[foundIdx].amount);
-    printf("Account type: %s\n\n", records[foundIdx].accountType);
-
-    printf("Are you sure you want to delete this account? (y/n): ");
+    printf("\n");
+    printf("\t\t┌────────────────────────────────────────────────┐\n");
+    printf("\t\t│  ACCOUNT FOUND                                 │\n");
+    printf("\t\t├────────────────────────────────────────────────┤\n");
+    printf("\t\t│  Account Number    : %-24d│\n", records[foundIdx].accountNbr);
+    printf("\t\t│  Account Type      : %-24s│\n", records[foundIdx].accountType);
+    printf("\t\t│  Balance           : $%-23.2lf│\n", records[foundIdx].amount);
+    printf("\t\t└────────────────────────────────────────────────┘\n");
+    printf("\n\t\tAre you sure you want to delete this account? (y/n): ");
     int confirmStatus = readCharInput(&confirmation);
     if (confirmStatus != INPUT_OK)
     {
@@ -1394,10 +1485,18 @@ void transferOwnership(struct User u)
     char confirmation;
 
     system("clear");
-    printf("\t\t===== Transfer Ownership =====\n\n");
-    printf("⚠ WARNING: This will transfer account ownership to another user!\n\n");
-
-    printf("Enter account number to transfer: ");
+    printf("\n\n");
+    printf("\t\t╔════════════════════════════════════════════════╗\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t║          TRANSFER OWNERSHIP                    ║\n");
+    printf("\t\t║                                                ║\n");
+    printf("\t\t╚════════════════════════════════════════════════╝\n");
+    printf("\n");
+    printf("\t\t┌────────────────────────────────────────────────┐\n");
+    printf("\t\t│  ⚠ WARNING: This will transfer account         │\n");
+    printf("\t\t│     ownership to another user!                 │\n");
+    printf("\t\t└────────────────────────────────────────────────┘\n");
+    printf("\n\t\tEnter account number to transfer: ");
     int accStatus = readIntInput(&accNbr);
     if (accStatus != INPUT_OK)
     {
@@ -1416,7 +1515,7 @@ void transferOwnership(struct User u)
         return;
     }
 
-    printf("Enter new owner's username: ");
+    printf("\n\t\tEnter new owner's username: ");
     int ownerStatus = readLineInput(newOwner, sizeof(newOwner));
     if (ownerStatus != INPUT_OK)
     {
@@ -1503,13 +1602,16 @@ void transferOwnership(struct User u)
     }
 
     // Show details and ask for confirmation
-    printf("\nTransferring account:\n");
-    printf("Account number: %d\n", records[idx].accountNbr);
-    printf("Current owner: %s\n", u.name);
-    printf("New owner: %s\n", newOwner);
-    printf("Balance: $%.2lf\n\n", records[idx].amount);
-
-    printf("Are you sure you want to transfer this account? (y/n): ");
+    printf("\n");
+    printf("\t\t┌────────────────────────────────────────────────┐\n");
+    printf("\t\t│  TRANSFER CONFIRMATION                         │\n");
+    printf("\t\t├────────────────────────────────────────────────┤\n");
+    printf("\t\t│  Account Number    : %-24d│\n", records[idx].accountNbr);
+    printf("\t\t│  Current Owner     : %-24s│\n", u.name);
+    printf("\t\t│  New Owner         : %-24s│\n", newOwner);
+    printf("\t\t│  Balance           : $%-23.2lf│\n", records[idx].amount);
+    printf("\t\t└────────────────────────────────────────────────┘\n");
+    printf("\n\t\tAre you sure you want to transfer this account? (y/n): ");
     int confirmStatus = readCharInput(&confirmation);
     if (confirmStatus != INPUT_OK)
     {

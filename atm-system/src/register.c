@@ -89,19 +89,30 @@ void registerMenu(struct User *u)
     while (attempts < MAX_ATTEMPTS)
     {
         system("clear");
-        printf("\n\n\t\t======= ATM =======\n");
-        printf("\n\t\t-->> Register new user:\n");
+        printf("\n\n");
+        printf("\t\t╔════════════════════════════════════════════════╗\n");
+        printf("\t\t║                                                ║\n");
+        printf("\t\t║          ATM BANKING SYSTEM                    ║\n");
+        printf("\t\t║                                                ║\n");
+        printf("\t\t╚════════════════════════════════════════════════╝\n");
+        printf("\n\n");
+        printf("\t\t┌────────────────────────────────────────────────┐\n");
+        printf("\t\t│           NEW USER REGISTRATION                │\n");
+        printf("\t\t├────────────────────────────────────────────────┤\n");
+        printf("\t\t│  Please create your account credentials        │\n");
+        printf("\t\t└────────────────────────────────────────────────┘\n");
         printf("\n\t\tAttempts remaining: %d\n", MAX_ATTEMPTS - attempts);
-
-        printf("\nEnter username: ");
+        printf("\n\n\t\tEnter username: ");
         int nameStatus = readLineInput(name, sizeof(name));
         if (nameStatus != INPUT_OK)
         {
+            printf("\n\n\t\t┌────────────────────────────────────────────────┐\n");
             if (nameStatus == INPUT_EMPTY)
-                printf("\n✖ Username cannot be empty. Try again.\n");
+                printf("\t\t│  ✖ USERNAME CANNOT BE EMPTY                    │\n");
             else
-                printf("\n✖ Invalid input. Try again.\n");
-            printf("Press Enter to continue...");
+                printf("\t\t│  ✖ INVALID INPUT                               │\n");
+            printf("\t\t└────────────────────────────────────────────────┘\n");
+            printf("\n\t\tPress Enter to continue...");
             getchar();
             attempts++;
             continue;
@@ -109,8 +120,11 @@ void registerMenu(struct User *u)
 
         if (strlen(name) > 20)
         {
-            printf("\n✖ Username exceeds maximum length of 20 characters.\n");
-            printf("Press Enter to continue...");
+            printf("\n\n\t\t┌────────────────────────────────────────────────┐\n");
+            printf("\t\t│  ✖ USERNAME TOO LONG                           │\n");
+            printf("\t\t│  Maximum length: 20 characters                 │\n");
+            printf("\t\t└────────────────────────────────────────────────┘\n");
+            printf("\n\t\tPress Enter to continue...");
             getchar();
             getchar();
             attempts++;
@@ -119,23 +133,28 @@ void registerMenu(struct User *u)
 
         if (usernameExists(name))
         {
-            printf("\n✖ Username already exists. Try another one.\n");
-            printf("Press Enter to continue...");
+            printf("\n\n\t\t┌────────────────────────────────────────────────┐\n");
+            printf("\t\t│  ✖ USERNAME ALREADY EXISTS                     │\n");
+            printf("\t\t│  Please choose a different username            │\n");
+            printf("\t\t└────────────────────────────────────────────────┘\n");
+            printf("\n\t\tPress Enter to continue...");
             getchar();
             getchar();
             attempts++;
             continue;
         }
 
-        printf("\nEnter password: ");
+        printf("\n\n\t\tEnter password: ");
         int passStatus = readLineInput(pass, sizeof(pass));
         if (passStatus != INPUT_OK)
         {
+            printf("\n\n\t\t┌────────────────────────────────────────────────┐\n");
             if (passStatus == INPUT_EMPTY)
-                printf("\n✖ Password cannot be empty. Try again.\n");
+                printf("\t\t│  ✖ PASSWORD CANNOT BE EMPTY                    │\n");
             else
-                printf("\n✖ Invalid input. Try again.\n");
-            printf("Press Enter to continue...");
+                printf("\t\t│  ✖ INVALID INPUT                               │\n");
+            printf("\t\t└────────────────────────────────────────────────┘\n");
+            printf("\n\t\tPress Enter to continue...");
             getchar();
             attempts++;
             continue;
@@ -143,8 +162,11 @@ void registerMenu(struct User *u)
 
         if (strlen(pass) > 20)
         {
-            printf("\n✖ Password exceeds maximum length of 20 characters.\n");
-            printf("Press Enter to continue...");
+            printf("\n\n\t\t┌────────────────────────────────────────────────┐\n");
+            printf("\t\t│  ✖ PASSWORD TOO LONG                           │\n");
+            printf("\t\t│  Maximum length: 20 characters                 │\n");
+            printf("\t\t└────────────────────────────────────────────────┘\n");
+            printf("\n\t\tPress Enter to continue...");
             getchar();
             getchar();
             attempts++;
@@ -153,8 +175,11 @@ void registerMenu(struct User *u)
 
         if (strlen(pass) < 4)
         {
-            printf("\n✖ Password too short. Minimum 4 characters.\n");
-            printf("Press Enter to continue...");
+            printf("\n\n\t\t┌────────────────────────────────────────────────┐\n");
+            printf("\t\t│  ✖ PASSWORD TOO SHORT                          │\n");
+            printf("\t\t│  Minimum length: 4 characters                  │\n");
+            printf("\t\t└────────────────────────────────────────────────┘\n");
+            printf("\n\t\tPress Enter to continue...");
             getchar();
             getchar();
             attempts++;
@@ -168,6 +193,17 @@ void registerMenu(struct User *u)
         strcpy(u->password, pass);
 
         appendUser(newId, name, pass);
+
+        printf("\n\n\t\t┌────────────────────────────────────────────────┐\n");
+        printf("\t\t│  ✔ REGISTRATION SUCCESSFUL                     │\n");
+        printf("\t\t├────────────────────────────────────────────────┤\n");
+        printf("\t\t│  Your account has been created successfully!   │\n");
+        printf("\t\t│  User ID: %-37d│\n", newId);
+        printf("\t\t└────────────────────────────────────────────────┘\n");
+        printf("\n\t\tPress Enter to continue...");
+        getchar();
+        getchar();
+        break;
 
         printf("\n✔ Registered successfully!\n");
         printf("Press Enter to continue...");
