@@ -140,6 +140,7 @@ void initMenu(struct User *u)
 
     while (!r && attempts < MAX_ATTEMPTS)
     {
+        printf("\nAttempts remaining: %d\n", MAX_ATTEMPTS - attempts);
         int status = readIntInput(&option);
         if (status != INPUT_OK)
         {

@@ -91,6 +91,7 @@ void registerMenu(struct User *u)
         system("clear");
         printf("\n\n\t\t======= ATM =======\n");
         printf("\n\t\t-->> Register new user:\n");
+        printf("\n\t\tAttempts remaining: %d\n", MAX_ATTEMPTS - attempts);
 
         printf("\nEnter username: ");
         int nameStatus = readLineInput(name, sizeof(name));

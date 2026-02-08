@@ -153,6 +153,7 @@ void stayOrReturn(int notGood, void f(struct User u), struct User u)
 
         while (attempts < MAX_ATTEMPTS)
         {
+            printf("\nAttempts remaining: %d\n", MAX_ATTEMPTS - attempts);
             printf("\nEnter 0 to try again, 1 to return to main menu and 2 to exit:");
 
             int status = readIntInput(&option);
@@ -198,6 +199,7 @@ void stayOrReturn(int notGood, void f(struct User u), struct User u)
     {
         while (attempts < MAX_ATTEMPTS)
         {
+            printf("\nAttempts remaining: %d\n", MAX_ATTEMPTS - attempts);
             printf("\nEnter 1 to go to the main menu and 0 to exit:");
 
             int status = readIntInput(&option);
@@ -252,6 +254,7 @@ void success(struct User u)
 
     while (attempts < MAX_ATTEMPTS)
     {
+        printf("\nAttempts remaining: %d\n", MAX_ATTEMPTS - attempts);
         printf("Enter 1 to go to the main menu and 0 to exit!\n");
 
         int status = readIntInput(&option);
@@ -322,6 +325,7 @@ void createNewAcc(struct User u)
     attempts = 0;
     while (attempts < MAX_ATTEMPTS)
     {
+        printf("\n\t\tAttempts remaining: %d\n", MAX_ATTEMPTS - attempts);
         printf("\t\tToday's Date (mm/dd/yyyy): ");
         char dateInput[32];
         int dateStatus = readLineInput(dateInput, sizeof(dateInput));
@@ -386,6 +390,7 @@ void createNewAcc(struct User u)
     attempts = 0;
     while (attempts < MAX_ATTEMPTS)
     {
+        printf("\n\t\tAttempts remaining: %d\n", MAX_ATTEMPTS - attempts);
         printf("\n\t\tAccount Number: ");
         int accStatus = readIntInput(&r.accountNbr);
         if (accStatus != INPUT_OK)
@@ -457,6 +462,7 @@ void createNewAcc(struct User u)
     attempts = 0;
     while (attempts < MAX_ATTEMPTS)
     {
+        printf("\n\t\tAttempts remaining: %d\n", MAX_ATTEMPTS - attempts);
         printf("\n\t\t┌────────────────────────────────────────────────┐\n");
         printf("\t\t│  SUGGESTED COUNTRIES:                          │\n");
         printf("\t\t├────────────────────────────────────────────────┤\n");
@@ -527,6 +533,7 @@ void createNewAcc(struct User u)
     attempts = 0;
     while (attempts < MAX_ATTEMPTS)
     {
+        printf("\n\t\tAttempts remaining: %d\n", MAX_ATTEMPTS - attempts);
         printf("\n\t\tPhone Number: ");
         int phoneStatus = readIntInput(&r.phone);
         if (phoneStatus != INPUT_OK)
@@ -587,6 +594,7 @@ void createNewAcc(struct User u)
     attempts = 0;
     while (attempts < MAX_ATTEMPTS)
     {
+        printf("\n\t\tAttempts remaining: %d\n", MAX_ATTEMPTS - attempts);
         printf("\n\t\tDeposit Amount: $");
         int amountStatus = readDoubleInput(&r.amount);
         if (amountStatus != INPUT_OK)
@@ -643,6 +651,7 @@ void createNewAcc(struct User u)
     attempts = 0;
     while (attempts < MAX_ATTEMPTS)
     {
+        printf("\n\t\tAttempts remaining: %d\n", MAX_ATTEMPTS - attempts);
         printf("\n\n\t\t┌────────────────────────────────────────────────┐\n");
         printf("\t\t│  SELECT ACCOUNT TYPE:                          │\n");
         printf("\t\t├────────────────────────────────────────────────┤\n");
