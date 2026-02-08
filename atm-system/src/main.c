@@ -86,14 +86,56 @@ void mainMenu(struct User u)
     case 8:
         system("clear");
         printf("\n\n");
-        printf("\t\t╔════════════════════════════════════════════════╗\n");
-        printf("\t\t║                                                ║\n");
-        printf("\t\t║     Thank you for using our ATM services!      ║\n");
-        printf("\t\t║                                                ║\n");
-        printf("\t\t║          Have a wonderful day!                 ║\n");
-        printf("\t\t║                                                ║\n");
-        printf("\t\t╚════════════════════════════════════════════════╝\n\n");
-        exit(0);
+        printf("\t\t╔════════════════════════════════════════╗\n");
+        printf("\t\t║   EXIT ATM                             ║\n");
+        printf("\t\t├────────────────────────────────────────┤\n");
+        printf("\t\t║                                        ║\n");
+        printf("\t\t║   [1] Return to Login                  ║\n");
+        printf("\t\t║   [2] Quit                             ║\n");
+        printf("\t\t║                                        ║\n");
+        printf("\t\t╚════════════════════════════════════════╝\n\n");
+        printf("\t\t  Enter your choice: ");
+
+        int exitChoice;
+        int exitStatus = readIntInput(&exitChoice);
+        if (exitStatus == INPUT_OK)
+        {
+            if (exitChoice == 1)
+            {
+                system("clear");
+                initMenu(u); // Return to login/register menu
+                return;
+            }
+            else if (exitChoice == 2)
+            {
+                system("clear");
+                printf("\n\n");
+                printf("\t\t╔════════════════════════════════════════════════╗\n");
+                printf("\t\t║                                                ║\n");
+                printf("\t\t║     Thank you for using our ATM services!      ║\n");
+                printf("\t\t║                                                ║\n");
+                printf("\t\t║          Have a wonderful day!                 ║\n");
+                printf("\t\t║                                                ║\n");
+                printf("\t\t╚════════════════════════════════════════════════╝\n\n");
+                exit(0);
+            }
+            else
+            {
+                printf("\n✖ Invalid choice.\n");
+                printf("Press Enter to continue...");
+                getchar();
+                mainMenu(u);
+                return;
+            }
+        }
+        else
+        {
+            printf("\n✖ Invalid input.\n");
+            printf("Press Enter to continue...");
+            getchar();
+            mainMenu(u);
+            return;
+        }
         break;
     default:
         printf("\n\n\t\t  ╔══════════════════════════════════════╗\n");
@@ -218,8 +260,40 @@ void initMenu(struct User *u)
 
     if (attempts >= MAX_ATTEMPTS)
     {
-        printf("\nToo many invalid attempts. Exiting...\n");
-        exit(1);
+        system("clear");
+        printf("\n\n");
+        printf("\t\t╔════════════════════════════════════════╗\n");
+        printf("\t\t║   ✖ TOO MANY FAILED ATTEMPTS           ║\n");
+        printf("\t\t║                                        ║\n");
+        printf("\t\t║   [1] Return to Menu                   ║\n");
+        printf("\t\t║   [2] Exit                             ║\n");
+        printf("\t\t╚════════════════════════════════════════╝\n\n");
+        printf("Enter your choice: ");
+
+        int choice;
+        int choiceStatus = readIntInput(&choice);
+        if (choiceStatus == INPUT_OK)
+        {
+            if (choice == 1)
+            {
+                initMenu(u); // Return to initMenu
+            }
+            else if (choice == 2)
+            {
+                printf("\n\nThank you for using our ATM services!\n\n");
+                exit(0);
+            }
+            else
+            {
+                printf("\n✖ Invalid choice. Exiting...\n");
+                exit(1);
+            }
+        }
+        else
+        {
+            printf("\n✖ Invalid input. Exiting...\n");
+            exit(1);
+        }
     }
 };
 

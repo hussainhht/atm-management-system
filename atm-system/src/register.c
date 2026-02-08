@@ -21,9 +21,9 @@ int usernameExists(const char *name)
     }
 
     int id;
-    char uname[50], pass[50];
+    char uname[20], pass[20];
 
-    while (fscanf(fp, "%d %49s %49s", &id, uname, pass) == 3)
+    while (fscanf(fp, "%d %19s %19s", &id, uname, pass) == 3)
     {
         if (strcmp(uname, name) == 0)
         {
@@ -81,8 +81,8 @@ void registerMenu(struct User *u)
         exit(1);
     }
 
-    char name[50];
-    char pass[50];
+    char name[20];
+    char pass[20];
     int attempts = 0;
     const int MAX_ATTEMPTS = 5;
 
@@ -107,6 +107,16 @@ void registerMenu(struct User *u)
             continue;
         }
 
+        if (strlen(name) > 20)
+        {
+            printf("\n✖ Username exceeds maximum length of 20 characters.\n");
+            printf("Press Enter to continue...");
+            getchar();
+            getchar();
+            attempts++;
+            continue;
+        }
+
         if (usernameExists(name))
         {
             printf("\n✖ Username already exists. Try another one.\n");
@@ -126,6 +136,16 @@ void registerMenu(struct User *u)
             else
                 printf("\n✖ Invalid input. Try again.\n");
             printf("Press Enter to continue...");
+            getchar();
+            attempts++;
+            continue;
+        }
+
+        if (strlen(pass) > 20)
+        {
+            printf("\n✖ Password exceeds maximum length of 20 characters.\n");
+            printf("Press Enter to continue...");
+            getchar();
             getchar();
             attempts++;
             continue;
@@ -158,7 +178,38 @@ void registerMenu(struct User *u)
 
     if (attempts >= MAX_ATTEMPTS)
     {
-        printf("\n✖ Too many failed attempts. Exiting...\n");
-        exit(1);
+        system("clear");
+        printf("\n\n");
+        printf("\t\t╔════════════════════════════════════════╗\n");
+        printf("\t\t║   ✖ TOO MANY FAILED ATTEMPTS           ║\n");
+        printf("\t\t║                                        ║\n");
+        printf("\t\t║   [1] Return to Login/Register Menu    ║\n");
+        printf("\t\t║   [2] Exit                             ║\n");
+        printf("\t\t╚════════════════════════════════════════╝\n\n");
+        printf("Enter your choice: ");
+
+        int choice;
+        int choiceStatus = readIntInput(&choice);
+        if (choiceStatus == INPUT_OK)
+        {
+            if (choice == 1)
+            {
+                return; // Return to initMenu
+            }
+            else if (choice == 2)
+            {
+                exit(0);
+            }
+            else
+            {
+                printf("\n✖ Invalid choice. Exiting...\n");
+                exit(1);
+            }
+        }
+        else
+        {
+            printf("\n✖ Invalid input. Exiting...\n");
+            exit(1);
+        }
     }
 }
