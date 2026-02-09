@@ -85,29 +85,6 @@ void mainMenu(struct User u)
         break;
     case 8:
         system("clear");
-        printf("\n\n");
-        printf("\t\t╔════════════════════════════════════════╗\n");
-        printf("\t\t║   EXIT ATM                             ║\n");
-        printf("\t\t├────────────────────────────────────────┤\n");
-        printf("\t\t║                                        ║\n");
-        printf("\t\t║   [1] Return to Login                  ║\n");
-        printf("\t\t║   [2] Quit                             ║\n");
-        printf("\t\t║                                        ║\n");
-        printf("\t\t╚════════════════════════════════════════╝\n\n");
-        printf("\t\t  Enter your choice: ");
-
-        int exitChoice;
-        int exitStatus = readIntInput(&exitChoice);
-        if (exitStatus == INPUT_OK)
-        {
-            if (exitChoice == 1)
-            {
-                system("clear");
-                initMenu(u); // Return to login/register menu
-                return;
-            }
-            else if (exitChoice == 2)
-            {
                 system("clear");
                 printf("\n\n");
                 printf("\t\t╔════════════════════════════════════════════════╗\n");
@@ -118,17 +95,7 @@ void mainMenu(struct User u)
                 printf("\t\t║                                                ║\n");
                 printf("\t\t╚════════════════════════════════════════════════╝\n\n");
                 exit(0);
-            }
-            else
-            {
-                printf("\n✖ Invalid choice.\n");
-                printf("Press Enter to continue...");
-                getchar();
-                mainMenu(u);
-                return;
-            }
-        }
-        else
+
         {
             printf("\n✖ Invalid input.\n");
             printf("Press Enter to continue...");
@@ -153,7 +120,7 @@ void mainMenu(struct User u)
 void initMenu(struct User *u)
 {
     int r = 0;
-    int option;
+    int option=0;
     int attempts = 0;
     const int MAX_ATTEMPTS = 5;
 
@@ -212,7 +179,10 @@ void initMenu(struct User *u)
                 u->id = getUserIdByName(u->name);
 
                 printf("\n\t\t  Press Enter to continue...");
-                getchar();
+                // Clear any remaining characters in input buffer
+                int c;
+                while ((c = getchar()) != '\n' && c != EOF)
+                    ;
                 r = 1;
             }
             else
@@ -240,7 +210,10 @@ void initMenu(struct User *u)
             printf("\t\t  ║   You can now use your account       ║\n");
             printf("\t\t  ╚══════════════════════════════════════╝\n");
             printf("\n\t\t  Press Enter to continue...");
-            getchar();
+            // Clear any remaining characters in input buffer
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF)
+                ;
             r = 1;
             break;
         case 3:
