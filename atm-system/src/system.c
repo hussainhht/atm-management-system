@@ -1,5 +1,7 @@
 #include "header.h"
 #include <ctype.h>
+#include <time.h>
+
 
 const char *RECORDS = "./data/records.txt";
 #define USERS_PATH "./data/users.txt"
@@ -319,6 +321,27 @@ void success(struct User u)
     }
 }
 
+static int current_year()
+{
+    time_t t = time(NULL);
+    struct tm *lt = localtime(&t);
+    return lt->tm_year + 1900;
+}
+
+static int current_month()
+{
+    time_t t = time(NULL);
+    struct tm *lt = localtime(&t);
+    return lt->tm_mon + 1;
+}
+
+static int current_day()
+{
+    time_t t = time(NULL);
+    struct tm *lt = localtime(&t);
+    return lt->tm_mday;
+}
+
 void createNewAcc(struct User u)
 {
     struct Record r;
@@ -382,9 +405,9 @@ void createNewAcc(struct User u)
         }
 
         // Validate date
-        if (r.deposit.month < 1 || r.deposit.month > 12 ||
-            r.deposit.day < 1 || r.deposit.day > 31 ||
-            r.deposit.year < 1900 || r.deposit.year > 2100)
+        if (r.deposit.month < 1 || r.deposit.month > current_month() ||
+            r.deposit.day < 1 || r.deposit.day > current_day() || 
+            r.deposit.year < 1900 || r.deposit.year > current_year())
         {
             printf("\n\t\t  ╔══════════════════════════════════════╗\n");
             printf("\t\t  ║   ✖ INVALID DATE                    ║\n");
