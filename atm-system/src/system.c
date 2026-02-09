@@ -174,8 +174,6 @@ void stayOrReturn(int notGood, void f(struct User u), struct User u)
         printf("\n\n");
         printf("\t\t  ╔════════════════════════════════════════╗\n");
         printf("\t\t  ║   ✖ ERROR                              ║\n");
-        printf("\t\t  ║   Account does not exist               ║\n");
-        printf("\t\t  ║   Please verify and try again          ║\n");
         printf("\t\t  ╚════════════════════════════════════════╝\n");
         printf("\n");
 
@@ -1257,6 +1255,13 @@ void makeTransaction(struct User u)
         return;
     }
 
+
+    while (choice == 1 || choice == 2)
+    {
+
+      printf("\n\t\tEnter amount: $");
+      amountStatus= readDoubleInput(&amount);
+            
     if (choice == 1)
     {
         if (amount > 1000000000000000)
@@ -1265,8 +1270,7 @@ void makeTransaction(struct User u)
             printf("✖ Deposit limit exceeded!\n");
             printf("Maximum deposit per transaction: $100,000.00\n");
             printf("Requested amount: $%.2lf\n", amount);
-            stayOrReturn(0, makeTransaction, u);
-            return;
+            continue;
         }
         records[idx].amount += amount;
         printf("\n\n\t\t┌────────────────────────────────────────────────┐\n");
@@ -1284,8 +1288,7 @@ void makeTransaction(struct User u)
             printf("✖ Insufficient balance!\n");
             printf("Available balance: $%.2lf\n", records[idx].amount);
             printf("Requested amount: $%.2lf\n", amount);
-            stayOrReturn(0, makeTransaction, u);
-            return;
+            continue;
         }
         records[idx].amount -= amount;
         printf("\n\n\t\t┌────────────────────────────────────────────────┐\n");
@@ -1294,14 +1297,24 @@ void makeTransaction(struct User u)
         printf("\t\t│  Withdrawn Amount  : $%-24.2lf│\n", amount);
         printf("\t\t│  New Balance       : $%-24.2lf│\n", records[idx].amount);
         printf("\t\t└────────────────────────────────────────────────┘\n");
-    }
-    else
-    {
+    }else{
         system("clear");
         printf("✖ Invalid choice! Please choose 1 for Deposit or 2 for Withdraw.\n");
-        stayOrReturn(0, makeTransaction, u);
+        makeTransaction(u);
+        break;
+    }
+
+    break;  
+
+    }
+    
+    if (choice != 1 && choice != 2){
+        system("clear");
+        printf("✖ Invalid choice! Please choose 1 for Deposit or 2 for Withdraw.\n");
+        makeTransaction(u);
         return;
     }
+
 
     // write back all records
     fp = fopen(RECORDS, "w");
