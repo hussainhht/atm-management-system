@@ -4,6 +4,14 @@
 const char *RECORDS = "./data/records.txt";
 #define USERS_PATH "./data/users.txt"
 
+// Clear any remaining input in stdin buffer
+static void clearInputBuffer(void)
+{
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF)
+        ;
+}
+
 static void trimWhitespace(char *s)
 {
     char *start = s;
@@ -34,6 +42,14 @@ int readLineInput(char *buf, size_t size)
 {
     if (!fgets(buf, size, stdin))
         return INPUT_INVALID;
+
+    // Check if input was truncated (no newline found)
+    size_t len = strlen(buf);
+    if (len > 0 && buf[len - 1] != '\n')
+    {
+        clearInputBuffer(); // Clear remaining input
+    }
+
     buf[strcspn(buf, "\n")] = '\0';
     trimWhitespace(buf);
     if (buf[0] == '\0')
@@ -351,7 +367,6 @@ void createNewAcc(struct User u)
             printf("\t\t  ║   Please use mm/dd/yyyy format      ║\n");
             printf("\t\t  ╚══════════════════════════════════════╝\n");
             printf("\n\t\t  Press Enter to try again...");
-            getchar();
             attempts++;
             continue;
         }
@@ -364,7 +379,6 @@ void createNewAcc(struct User u)
             printf("\t\t  ║   Please use mm/dd/yyyy format      ║\n");
             printf("\t\t  ╚══════════════════════════════════════╝\n");
             printf("\n\t\t  Press Enter to try again...");
-            getchar();
             attempts++;
             continue;
         }
@@ -379,8 +393,6 @@ void createNewAcc(struct User u)
             printf("\t\t  ║   Please enter a valid date         ║\n");
             printf("\t\t  ╚══════════════════════════════════════╝\n");
             printf("\n\t\t  Press Enter to try again...");
-            getchar();
-            getchar();
             attempts++;
             continue;
         }
@@ -392,8 +404,6 @@ void createNewAcc(struct User u)
         fclose(pf);
         printf("\n✖ Too many invalid attempts. Returning to main menu...\n");
         printf("Press Enter to continue...");
-        getchar();
-        getchar();
         mainMenu(u);
         return;
     }
@@ -415,7 +425,6 @@ void createNewAcc(struct User u)
             printf("\t\t  ║   Please enter a valid number       ║\n");
             printf("\t\t  ╚══════════════════════════════════════╝\n");
             printf("\n\t\t  Press Enter to try again...");
-            getchar();
             attempts++;
             continue;
         }
@@ -427,8 +436,6 @@ void createNewAcc(struct User u)
             printf("\t\t  ║   Must be a positive number         ║\n");
             printf("\t\t  ╚══════════════════════════════════════╝\n");
             printf("\n\t\t  Press Enter to try again...");
-            getchar();
-            getchar();
             attempts++;
             continue;
         }
@@ -447,8 +454,6 @@ void createNewAcc(struct User u)
                 duplicate = 1;
                 attempts++;
                 printf("\n\t\t  Press Enter to try again...");
-                getchar();
-                getchar();
                 break;
             }
         }
@@ -464,8 +469,6 @@ void createNewAcc(struct User u)
         fclose(pf);
         printf("\n✖ Too many invalid attempts. Returning to main menu...\n");
         printf("Press Enter to continue...");
-        getchar();
-        getchar();
         mainMenu(u);
         return;
     }
@@ -492,7 +495,6 @@ void createNewAcc(struct User u)
             else
                 printf("\n\t\t  ✖ Invalid country name!\n");
             printf("\t\t  Press Enter to try again...");
-            getchar();
             attempts++;
             continue;
         }
@@ -503,27 +505,43 @@ void createNewAcc(struct User u)
         {
             printf("\n\t\t  ✖ Country name must be between 2 and 50 characters!\n");
             printf("\t\t  Press Enter to try again...");
-            getchar();
             attempts++;
             continue;
         }
 
-        // Validate country name is not just numbers
-        int isValidCountry = 0;
+        // Validate country name contains no numbers
+        int hasNumbers = 0;
+        for (int i = 0; r.country[i] != '\0'; i++)
+        {
+            if (r.country[i] >= '0' && r.country[i] <= '9')
+            {
+                hasNumbers = 1;
+                break;
+            }
+        }
+        if (hasNumbers)
+        {
+            printf("\n\t\t  ✖ Country name cannot contain numbers!\n");
+            printf("\t\t  Press Enter to try again...");
+            attempts++;
+            continue;
+        }
+
+        // Validate country name contains letters
+        int hasLetters = 0;
         for (int i = 0; r.country[i] != '\0'; i++)
         {
             if ((r.country[i] >= 'A' && r.country[i] <= 'Z') ||
                 (r.country[i] >= 'a' && r.country[i] <= 'z'))
             {
-                isValidCountry = 1;
+                hasLetters = 1;
                 break;
             }
         }
-        if (!isValidCountry)
+        if (!hasLetters)
         {
             printf("\n\t\t  ✖ Country must contain letters!\n");
             printf("\t\t  Press Enter to try again...");
-            getchar();
             attempts++;
             continue;
         }
@@ -535,8 +553,6 @@ void createNewAcc(struct User u)
         fclose(pf);
         printf("\n✖ Too many invalid attempts. Returning to main menu...\n");
         printf("Press Enter to continue...");
-        getchar();
-        getchar();
         mainMenu(u);
         return;
     }
@@ -555,7 +571,6 @@ void createNewAcc(struct User u)
             else
                 printf("\n\t\t  ✖ Invalid phone number!\n");
             printf("\t\t  Press Enter to try again...");
-            getchar();
             attempts++;
             continue;
         }
@@ -564,8 +579,6 @@ void createNewAcc(struct User u)
         {
             printf("\n\t\t  ✖ Phone number must be positive!\n");
             printf("\t\t  Press Enter to try again...");
-            getchar();
-            getchar();
             attempts++;
             continue;
         }
@@ -583,8 +596,6 @@ void createNewAcc(struct User u)
         {
             printf("\n\t\t  ✖ Phone number must be between 3 and 50 digits!\n");
             printf("\t\t  Press Enter to try again...");
-            getchar();
-            getchar();
             attempts++;
             continue;
         }
@@ -596,8 +607,6 @@ void createNewAcc(struct User u)
         fclose(pf);
         printf("\n✖ Too many invalid attempts. Returning to main menu...\n");
         printf("Press Enter to continue...");
-        getchar();
-        getchar();
         mainMenu(u);
         return;
     }
@@ -616,7 +625,6 @@ void createNewAcc(struct User u)
             else
                 printf("\n\t\t  ✖ Invalid amount!\n");
             printf("\t\t  Press Enter to try again...");
-            getchar();
             attempts++;
             continue;
         }
@@ -625,25 +633,22 @@ void createNewAcc(struct User u)
         {
             printf("\n\t\t  ✖ Amount cannot be negative!\n");
             printf("\t\t  Press Enter to try again...");
-            getchar();
-            getchar();
             attempts++;
             continue;
         }
-
-        if (r.amount > 1000000000000000)
+        else if (r.amount > 1000000000000000)
         {
             printf("\n\t\t  ✖ Amount exceeds the maximum limit of $1,000,000,000,000,000!\n");
             printf("\t\t  Press Enter to try again...");
-            getchar();
-            getchar();
             attempts++;
             continue;
         }
-
-        if (r.amount == 0)
+        else if (r.amount == 0)
         {
             printf("\n\t\t  ⚠ Warning: Depositing $0.00\n");
+            printf("\t\t  Press Enter to try again...");
+            attempts++;
+            continue;
         }
         break;
     }
@@ -653,8 +658,6 @@ void createNewAcc(struct User u)
         fclose(pf);
         printf("\n✖ Too many invalid attempts. Returning to main menu...\n");
         printf("Press Enter to continue...");
-        getchar();
-        getchar();
         mainMenu(u);
         return;
     }
@@ -684,7 +687,6 @@ void createNewAcc(struct User u)
             else
                 printf("\n\t\t  ✖ Invalid input!\n");
             printf("\t\t  Press Enter to try again...");
-            getchar();
             attempts++;
             continue;
         }
@@ -713,8 +715,6 @@ void createNewAcc(struct User u)
             printf("\t\t  ║   Please choose 1-5                  ║\n");
             printf("\t\t  ╚══════════════════════════════════════╝\n");
             printf("\n\t\t  Press Enter to try again...");
-            getchar();
-            getchar();
             attempts++;
             continue;
         }
@@ -726,8 +726,6 @@ void createNewAcc(struct User u)
         fclose(pf);
         printf("\n✖ Too many invalid attempts. Returning to main menu...\n");
         printf("Press Enter to continue...");
-        getchar();
-        getchar();
         mainMenu(u);
         return;
     }
