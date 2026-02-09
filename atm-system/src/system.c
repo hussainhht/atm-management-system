@@ -2,7 +2,6 @@
 #include <ctype.h>
 #include <time.h>
 
-
 const char *RECORDS = "./data/records.txt";
 #define USERS_PATH "./data/users.txt"
 
@@ -406,7 +405,7 @@ void createNewAcc(struct User u)
 
         // Validate date
         if (r.deposit.month < 1 || r.deposit.month > current_month() ||
-            r.deposit.day < 1 || r.deposit.day > current_day() || 
+            r.deposit.day < 1 || r.deposit.day > current_day() ||
             r.deposit.year < 1900 || r.deposit.year > current_year())
         {
             printf("\n\t\t  ╔══════════════════════════════════════╗\n");
@@ -1248,41 +1247,21 @@ void makeTransaction(struct User u)
     printf("\n\t\tEnter your choice: ");
     int choiceStatus = readIntInput(&choice);
     if (choiceStatus != INPUT_OK)
-    {
-        if (choiceStatus == INPUT_EMPTY)
-            printf("\n✖ Choice cannot be empty!\n");
-        else
-            printf("\n✖ Invalid choice!\n");
-        stayOrReturn(0, makeTransaction, u);
-        return;
-    }
 
-    printf("\n\t\tEnter amount: $");
-    int amountStatus = readDoubleInput(&amount);
-    if (amountStatus != INPUT_OK)
-    {
-        system("clear");
-        if (amountStatus == INPUT_EMPTY)
-            printf("✖ Amount cannot be empty!\n");
-        else
-            printf("✖ Invalid amount! Please enter a valid number.\n");
-        stayOrReturn(0, makeTransaction, u);
-        return;
-    }
-
-    if (amount <= 0)
-    {
-        system("clear");
-        printf("✖ Amount must be greater than $0.00!\n");
-        stayOrReturn(0, makeTransaction, u);
-        return;
-    }
-
+        printf("\n\t\tEnter amount: $");
     while (choice == 1 || choice == 2)
     {
 
         printf("\n\t\tEnter amount: $");
-        amountStatus = readDoubleInput(&amount);
+        int amountStatus = readDoubleInput(&amount);
+        
+        if (amount <= 0)
+        {
+            system("clear");
+            printf("✖ Amount must be greater than $0.00!\n");
+            // stayOrReturn(0, makeTransaction, u);
+            continue;
+        }
 
         if (choice == 1)
         {
